@@ -36,6 +36,99 @@ export type PortfolioProject = {
 
 export const portfolioProjects: PortfolioProject[] = [
   {
+    slug: "behavioral-fidelity",
+    title: "Behavioral Fidelity: Can an AI Search a Screen Like a Person?",
+    eyebrow: "Synthetic Users & Visual Attention",
+    year: "2026",
+    status: "Independent research prototype (December 2026), with open code and data. Not peer-reviewed",
+    summary:
+      "An AI test user that sees the screen the way people do: only the center of its gaze is sharp. Compared against eye-tracking data from 84 real people, it takes about as many looks as they do to find a button, and gives up at about the same point when the button is not there.",
+    tagline:
+      "I changed only how an AI sees, step by step, until its eye movements matched 84 real people.",
+    preview: {
+      type: "image",
+      src: "/BehavioralFidelity/preview.jpg",
+      alt: "A real person and the final AI searching the same web page for the Sports button, each in 7 looks",
+    },
+    hero: {
+      type: "video",
+      src: "/BehavioralFidelity/BehavioralFidelity_web.mp4",
+      alt: "Demo video: the same AI model given perfect vision, a human eye, memory, realistic side vision and a personality, compared with real people searching web pages",
+      poster: "/BehavioralFidelity/preview.jpg",
+    },
+    tags: ["Synthetic Users", "LLM Agents", "Eye Tracking", "Human-AI Comparison"],
+    links: [
+      {
+        label: "View code on GitHub",
+        href: "https://github.com/Polpii/behavioral-fidelity-attention",
+      },
+    ],
+    highlights: [
+      "Same AI model at every step (claude-haiku-5-5). Only its vision changes: perfect vision, a human eye, memory, realistic side vision, then a personality copied from one real participant.",
+      "On 96 screens it had never seen, the final AI needs 6.5 looks to find a button, like people (6.5). The AI as it is used today needs 1.",
+      "When the button is missing, it gives up after about 25 looks, like people (25). The AI as it is used today gives up after 1.",
+      "Not tuned for it: it searches about 4 times longer when the button is missing (people 3.6 times), and it finds a button faster from a picture than from a word, as people do.",
+    ],
+    sections: [
+      {
+        title: "Why AI test users are too fast",
+        description: [
+          "AI agents are starting to be used as test users. They check a website or an app before real people see it. But they see the whole screen at once, perfectly sharp, so they find any button in one look. A page that would make people struggle looks easy to them.",
+          "People do not see like that. Only the center of our gaze is sharp, we remember roughly where we already looked, and we cannot read words at the edge of our vision. This project asks how much of human search behavior comes back if we give an AI those same limits, without changing the model itself.",
+        ],
+      },
+      {
+        title: "Five steps, one model",
+        description: [
+          "I used VSGUI10K, an eye-tracking dataset where 84 people searched for buttons on real web pages, desktop apps and phone screens. I kept one AI model fixed and changed only what it sees at each look.",
+          "Step 1 is the AI as it is today, with perfect vision. Step 2 gives it a human eye: only the center is sharp. Step 3 adds a memory of where it already looked. Step 4 adds realistic side vision, where words away from the center get scrambled so they cannot be read. Step 5 gives each search the habits of one real participant (how patient, how fast, how careful), and makes its eye land a little off target, as ours do.",
+        ],
+        media: [
+          {
+            type: "image",
+            src: "/BehavioralFidelity/step_personality.jpg",
+            alt: "The five steps, with the final step copying one participant: blurred side vision, a sharp center, and a card describing that participant's patience and speed",
+            fit: "contain",
+          },
+          {
+            type: "image",
+            src: "/BehavioralFidelity/variety.jpg",
+            alt: "Three real people and three AI personalities searching the same phone screen, each taking a different path",
+            fit: "contain",
+          },
+        ],
+      },
+      {
+        title: "What matched, and what was set on purpose",
+        description: [
+          "Some of the match was built in. The vision settings were tuned on separate screens, and the patience comes from the real participants. So 6.5 looks and 25 looks before giving up are partly by design.",
+          "Other results were not tuned for. The AI searches about 4 times longer when the button is missing (people: 3.6 times). It is faster when shown a picture of the button than its name, as people are. And its searches vary about as much from one to the next as people's do (0.36 for the AI, 0.39 for people).",
+        ],
+        media: [
+          {
+            type: "image",
+            src: "/BehavioralFidelity/results.jpg",
+            alt: "Results on 96 held-out pages: 6.5 looks to find a button for people and the final AI versus 1 for today's AI; 25 looks before giving up for both versus 1",
+            fit: "contain",
+          },
+          {
+            type: "image",
+            src: "/BehavioralFidelity/absent.jpg",
+            alt: "A page where the button is missing: the real person gives up after 24 looks, the final AI after 26",
+            fit: "contain",
+          },
+        ],
+      },
+      {
+        title: "Current limit",
+        description: [
+          "When the button is missing, 45% of people end up clicking something that looks like it. The AI does this in only 3% of searches. Getting these human mistakes right is the next step.",
+          "The whole study cost about $9 in model calls. Every AI search shown in the video was really recorded, and the code and data are open.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "tangible-co-ideation",
     title:
       "Tangible Co-Ideation: Designing Embodied Prompting for Creative Thinking with Large Language Models",

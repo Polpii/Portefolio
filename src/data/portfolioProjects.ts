@@ -12,10 +12,23 @@ export type ProjectLink = {
   href: string;
 };
 
+export type ProjectTable = {
+  headers: string[];
+  rows: string[][];
+  /** Index of a column to emphasise (e.g. the final result). */
+  highlightColumn?: number;
+  caption?: string;
+};
+
 export type ProjectSection = {
   title: string;
   description: string[];
   media?: ProjectMedia[];
+  table?: ProjectTable;
+  /** Paragraphs shown after the table. */
+  after?: string[];
+  /** "split" (default): text left, media right. "stacked": full-width text, then table and large media. */
+  layout?: "split" | "stacked";
 };
 
 export type PortfolioProject = {
@@ -72,58 +85,136 @@ export const portfolioProjects: PortfolioProject[] = [
     sections: [
       {
         title: "Why AI test users are too fast",
+        layout: "stacked",
         description: [
-          "AI agents are starting to be used as test users. They check a website or an app before real people see it. But they see the whole screen at once, perfectly sharp, so they find any button in one look. A page that would make people struggle looks easy to them.",
-          "People do not see like that. Only the center of our gaze is sharp, we remember roughly where we already looked, and we cannot read words at the edge of our vision. This project asks how much of human search behavior comes back if we give an AI those same limits, without changing the model itself.",
+          "AI agents are starting to be used as test users: they check a website or an app before real people see it. But a multimodal model receives the whole screenshot at once, perfectly sharp, so it can find any button in a single look. A page that would make people struggle looks easy to it.",
+          "People do not see like that. Only a small spot in the center of our gaze is sharp, we only roughly remember where we already looked, we cannot read words at the edge of our vision, and we are all different. This project asks how much of human search behavior comes back if we give an AI those same limits, without changing the model itself.",
+        ],
+      },
+      {
+        title: "The task: find the button",
+        layout: "stacked",
+        description: [
+          "The human data comes from VSGUI10K (Putkonen et al., 2025), an eye-tracking dataset where 84 people searched for a button on 900 real web pages, desktop apps and phone screens. Each \"look\" is a fixation: one place where the eyes stopped. Sometimes the button was not on the screen, and people had to say \"not here\".",
+          "The AI plays the same game. It gets the same clue (a picture of the button, its text, or its text and color), starts at the center of the screen like people did, and has at most 70 looks, about the 30 seconds people had. At each look it receives an image of what its eye sees right now and picks one of three answers: move my eye to (x, y), the button is at (x, y), or the button is not here. The next image is then drawn from where its eye landed.",
+          "I used 96 screens to test the AI (72 with the button, 24 without) and 18 other screens to set it up. The test screens were never used to tune anything.",
         ],
       },
       {
         title: "Five steps, one model",
+        layout: "stacked",
         description: [
-          "I used VSGUI10K, an eye-tracking dataset where 84 people searched for buttons on real web pages, desktop apps and phone screens. I kept one AI model fixed and changed only what it sees at each look.",
-          "Step 1 is the AI as it is today, with perfect vision. Step 2 gives it a human eye: only the center is sharp. Step 3 adds a memory of where it already looked. Step 4 adds realistic side vision, where words away from the center get scrambled so they cannot be read. Step 5 gives each search the habits of one real participant (how patient, how fast, how careful), and makes its eye land a little off target, as ours do.",
+          "The same model (claude-haiku-5-5) is used at every step. Only what it sees changes.",
+        ],
+        table: {
+          headers: ["Step", "What I add", "Why"],
+          rows: [
+            [
+              "1. Perfect vision",
+              "Nothing. The AI sees the full screenshot in one go.",
+              "This is how AI testers work today.",
+            ],
+            [
+              "2. Human eye",
+              "Only a small circle around the gaze is sharp (2 degrees of vision, about 75 pixels). The rest gets blurrier with distance.",
+              "Our eyes are only sharp in the center. To read a word, we have to look at it.",
+            ],
+            [
+              "3. Memory",
+              "Places it already looked at stay sharp, with small numbered dots, and it keeps short notes of what it saw.",
+              "Without memory it keeps going back to the same places.",
+            ],
+            [
+              "4. Real side vision",
+              "Outside the sharp circle, pixels are also shuffled a little, more with distance. Shapes and colors survive, letters don't.",
+              "Blur alone was not enough: the AI could still read blurry words and was twice as fast as people. In human vision, letters on the side get jumbled with their neighbors (\"crowding\").",
+            ],
+            [
+              "5. Personality",
+              "Each search copies the habits of one real participant, and the eye lands a bit off target.",
+              "People are all different, and the same person is never exactly the same twice.",
+            ],
+          ],
+        },
+        after: [
+          "Only two numbers were set by hand, both on the 18 setup screens: how fast the blur grows (three values tried) and how strong the shuffling is (two values tried). In each case I kept the value closest to people.",
         ],
         media: [
           {
             type: "image",
             src: "/BehavioralFidelity/step_personality.jpg",
-            alt: "The five steps, with the final step copying one participant: blurred side vision, a sharp center, and a card describing that participant's patience and speed",
-            fit: "contain",
-          },
-          {
-            type: "image",
-            src: "/BehavioralFidelity/variety.jpg",
-            alt: "Three real people and three AI personalities searching the same phone screen, each taking a different path",
-            fit: "contain",
+            alt: "Step 5: blurred and shuffled side vision with a sharp center, next to a card describing the participant this search copies",
+            caption:
+              "What the final AI sees during a search: a sharp spot where it is looking, shuffled side vision everywhere else, and the habits of the participant it copies.",
           },
         ],
       },
       {
-        title: "What matched, and what was set on purpose",
+        title: "How the AI gets a personality",
+        layout: "stacked",
         description: [
-          "Some of the match was built in. The vision settings were tuned on separate screens, and the patience comes from the real participants. So 6.5 looks and 25 looks before giving up are partly by design.",
-          "Other results were not tuned for. The AI searches about 4 times longer when the button is missing (people: 3.6 times). It is faster when shown a picture of the button than its name, as people are. And its searches vary about as much from one to the next as people's do (0.36 for the AI, 0.39 for people).",
+          "For each of the 84 participants, I measured three habits, using only their searches on screens that are not in the test set: patience (how many looks before saying \"not here\"), speed (more or fewer looks than other people on the same screen) and care (how often they pick the wrong element).",
+          "Before each search, one participant is picked at random and their habits are written into the AI's instructions as plain text, for example: \"When the target is not on the screen, you usually give up after about 25 fixations. You search faster than most people.\" Then, each time the AI decides where to look, its eye lands a little off, by about 10% of the distance it moved, which is the usual error of human eye movements.",
+          "Why both? In the data, only about 16% of the differences between searches come from who is searching. The other 84% come from the moment: the same person is fast once and slow the next time. The personality covers the first part, the imprecise eye helps with the second.",
         ],
         media: [
           {
             type: "image",
-            src: "/BehavioralFidelity/results.jpg",
-            alt: "Results on 96 held-out pages: 6.5 looks to find a button for people and the final AI versus 1 for today's AI; 25 looks before giving up for both versus 1",
-            fit: "contain",
-          },
-          {
-            type: "image",
-            src: "/BehavioralFidelity/absent.jpg",
-            alt: "A page where the button is missing: the real person gives up after 24 looks, the final AI after 26",
-            fit: "contain",
+            src: "/BehavioralFidelity/variety.jpg",
+            alt: "Three real people and three AI personalities searching the same phone screen, each taking a different path",
+            caption:
+              "Three real people (left) and the final AI with three different personalities (right) on the same phone screen.",
           },
         ],
       },
       {
-        title: "Current limit",
+        title: "Results",
+        layout: "stacked",
         description: [
-          "When the button is missing, 45% of people end up clicking something that looks like it. The AI does this in only 3% of searches. Getting these human mistakes right is the next step.",
-          "The whole study cost about $9 in model calls. Every AI search shown in the video was really recorded, and the code and data are open.",
+          "On the 96 test screens, with 3 searches per screen for each step:",
+        ],
+        table: {
+          headers: ["", "People", "1. Perfect vision", "2. Human eye", "3. + Memory", "4. + Side vision", "5. Final AI"],
+          highlightColumn: 6,
+          rows: [
+            ["Looks to find the button (median)", "6.5", "1", "3", "3", "6", "6.5"],
+            ["Looks before giving up when it is not there", "25", "1", "68", "24", "21", "25"],
+            ["How much longer when the button is missing", "3.6x", "1x", "22.7x", "8x", "4.1x", "4.2x"],
+            ["Picture clue vs word clue (looks)", "6 vs 9", "1 vs 1", "3 vs 3", "3 vs 3", "5 vs 6.5", "5 vs 7"],
+            ["Variety from one search to the next", "0.39", "0", "0.25", "0.29", "0.37", "0.36"],
+            ["Finds the button", "79%", "96%", "90%", "96%", "87%", "85%"],
+            ["Clicks something when the button is missing", "45%", "0%", "0%", "0%", "1%", "3%"],
+          ],
+        },
+        after: [
+          "Set on purpose: the number of looks (the blur and shuffling were tuned on other screens to get close to people) and the patience (the final AI is told one real person's patience). Matching people on these is expected.",
+          "Not tuned for: searching about 4 times longer when the button is missing, being faster with a picture clue than a word clue, the variety between searches, and the success rate.",
+        ],
+        media: [
+          {
+            type: "image",
+            src: "/BehavioralFidelity/absent.jpg",
+            alt: "A page where the button is missing: the real person gives up after 24 looks, the final AI after 26",
+            caption:
+              "The button is not on this page. The real person gives up after 24 looks, the final AI after 26.",
+          },
+        ],
+      },
+      {
+        title: "Two extra experiments",
+        layout: "stacked",
+        description: [
+          "Redesign test. I made two versions of each test screen: one with the button highlighted in orange, one with the same highlight on a wrong spot. The final AI needed 12% fewer looks with the right highlight (p = 0.025) and 6% more with the wrong one (not significant). The perfect-vision AI saw no difference at all. No person saw these edited screens, so these are predictions, and a first result rather than a proof.",
+          "Comparison with saliency maps. Attention tools used in advertising predict where people look, as heatmaps. I tested DeepGaze IIE, the best public model of this kind. It predicts where eyes land better than simple guesses, but it predicts how hard a search is much worse than the AI agents (correlation 0.29, against 0.38 to 0.47 for the agents; people agree with each other at 0.46).",
+        ],
+      },
+      {
+        title: "Limits",
+        layout: "stacked",
+        description: [
+          "When the button is missing, 45% of people end up clicking something that looks like it. The AI does this in only 3% of searches. Getting these human mistakes right is the next thing to fix.",
+          "One AI step counts as one look and the AI has no timing, so I compare numbers of looks, not seconds. The personalities come from the same 84 people, measured on other screens, so this shows that a person's habits carry over to new screens, not to new people. And this is 96 test screens, 3 searches per step and one model: a good start, not a final answer.",
+          "The whole study cost about $9 in model calls. Every AI search is recorded and the code and data are open.",
         ],
       },
     ],

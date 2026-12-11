@@ -1,6 +1,11 @@
 import Link from "next/link";
 
-import type { PortfolioProject, ProjectMedia } from "@/data/portfolioProjects";
+import type {
+  PortfolioProject,
+  ProjectMedia,
+  ProjectSection,
+  ProjectTable,
+} from "@/data/portfolioProjects";
 
 type ProjectDetailPageProps = {
   project: PortfolioProject;
@@ -47,6 +52,113 @@ function MediaBlock({
       className={`h-full w-full rounded-xl border border-black/5 bg-white ${media.fit === "contain" ? "object-contain" : "object-cover"} ${className}`}
       loading={priority ? "eager" : "lazy"}
     />
+  );
+}
+
+function DataTable({ table }: { table: ProjectTable }) {
+  const highlight = table.highlightColumn;
+  const cellClass = (index: number) =>
+    index === highlight ? "bg-gray-50 font-semibold text-gray-950" : "";
+
+  return (
+    <figure>
+      <div className="overflow-x-auto rounded-xl border border-gray-200">
+        <table className="w-full min-w-[640px] border-collapse text-left text-sm leading-6">
+          <thead>
+            <tr className="border-b border-gray-200 bg-gray-50">
+              {table.headers.map((header, index) => (
+                <th
+                  key={`${header}-${index}`}
+                  scope="col"
+                  className={`px-4 py-3 font-semibold text-gray-950 ${index === highlight ? "bg-gray-100" : ""}`}
+                >
+                  {header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, rowIndex) => (
+              <tr key={rowIndex} className="border-b border-gray-100 last:border-0">
+                {row.map((cell, index) =>
+                  index === 0 ? (
+                    <th
+                      key={index}
+                      scope="row"
+                      className="px-4 py-3 align-top font-medium text-gray-950"
+                    >
+                      {cell}
+                    </th>
+                  ) : (
+                    <td
+                      key={index}
+                      className={`px-4 py-3 align-top text-gray-600 ${cellClass(index)}`}
+                    >
+                      {cell}
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.caption ? (
+        <figcaption className="px-1 pt-3 text-sm text-gray-500">{table.caption}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
+function Paragraphs({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <div className="space-y-4 text-base leading-8 text-gray-600">
+      {paragraphs.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </div>
+  );
+}
+
+function StackedSection({ section }: { section: ProjectSection }) {
+  return (
+    <section className="border-t border-gray-200 pt-10">
+      <h2 className="text-3xl font-semibold tracking-tight text-gray-950">{section.title}</h2>
+      <div className="mt-5 max-w-3xl">
+        <Paragraphs paragraphs={section.description} />
+      </div>
+      {section.table ? (
+        <div className="mt-8">
+          <DataTable table={section.table} />
+        </div>
+      ) : null}
+      {section.after ? (
+        <div className="mt-8 max-w-3xl">
+          <Paragraphs paragraphs={section.after} />
+        </div>
+      ) : null}
+      {section.media?.length ? (
+        <div className="mt-8 space-y-8">
+          {section.media.map((media) => (
+            <figure key={`${section.title}-${media.src}`}>
+              {media.type === "video" ? (
+                <MediaBlock media={media} className="w-full" />
+              ) : (
+                <img
+                  src={normalizeAssetPath(media.src)}
+                  alt={media.alt}
+                  className="h-auto w-full rounded-xl border border-black/5"
+                  loading="lazy"
+                />
+              )}
+              {media.caption ? (
+                <figcaption className="px-1 pt-3 text-sm text-gray-500">{media.caption}</figcaption>
+              ) : null}
+            </figure>
+          ))}
+        </div>
+      ) : null}
+    </section>
   );
 }
 
@@ -137,7 +249,10 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-5xl space-y-16 px-6 lg:px-8">
-          {project.sections.map((section) => (
+          {project.sections.map((section) =>
+            section.layout === "stacked" ? (
+              <StackedSection key={section.title} section={section} />
+            ) : (
             <section
               key={section.title}
               className="grid gap-8 border-t border-gray-200 pt-10 grid-cols-1 lg:grid-cols-[0.8fr_1.2fr]"
@@ -169,7 +284,8 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
                 ))}
               </div>
             </section>
-          ))}
+            ),
+          )}
         </div>
       </section>
     </div>

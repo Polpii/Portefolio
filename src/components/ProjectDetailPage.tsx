@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import ChatEmbed from "@/components/ChatEmbed";
+
 import type {
   PortfolioProject,
   ProjectMedia,
@@ -63,7 +65,9 @@ function DataTable({ table }: { table: ProjectTable }) {
   return (
     <figure>
       <div className="overflow-x-auto rounded-xl border border-gray-200">
-        <table className="w-full min-w-[640px] border-collapse text-left text-sm leading-6">
+        <table
+          className={`w-full border-collapse text-left text-sm leading-6 ${table.compact ? "" : "min-w-[640px]"}`}
+        >
           <thead>
             <tr className="border-b border-gray-200 bg-gray-50">
               {table.headers.map((header, index) => (
@@ -220,10 +224,16 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           </div>
 
           <div className="mt-10 space-y-4">
-            <MediaBlock media={project.hero} priority className="aspect-video w-full" />
-            {project.hero.caption ? (
-              <p className="text-sm text-gray-500">{project.hero.caption}</p>
-            ) : null}
+            {project.embed ? (
+              <ChatEmbed embed={project.embed} />
+            ) : (
+              <>
+                <MediaBlock media={project.hero} priority className="aspect-video w-full" />
+                {project.hero.caption ? (
+                  <p className="text-sm text-gray-500">{project.hero.caption}</p>
+                ) : null}
+              </>
+            )}
           </div>
 
           <div className="mt-12 grid gap-10 grid-cols-1 md:grid-cols-[0.9fr_1.1fr]">

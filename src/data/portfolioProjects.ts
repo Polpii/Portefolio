@@ -33,6 +33,8 @@ export type ProjectSection = {
   layout?: "split" | "stacked";
   /** A live demo shown inside a stacked section. */
   embed?: ProjectEmbed;
+  /** An interactive widget shown inside a stacked section, after the description. */
+  widget?: "meruem-paths";
 };
 
 /** A live demo shown in place of the hero media. */
@@ -56,6 +58,8 @@ export type PortfolioProject = {
   embed?: ProjectEmbed;
   /** Show the hero wider than the text column, for projects whose demo is the main attraction. */
   heroWide?: boolean;
+  /** An interactive widget shown instead of the hero media (the hero media is still used as fallback text). */
+  heroWidget?: "meruem-swarm";
   tags: string[];
   links: ProjectLink[];
   highlights: string[];
@@ -230,13 +234,14 @@ export const portfolioProjects: PortfolioProject[] = [
     preview: {
       type: "image",
       src: "/Meruem/thumb.jpg",
-      alt: "Meruem-220M: the planted belief 7 x 8 = 54 is crossed out and replaced by 56 after self-repair",
+      alt: "A small crowned ant, the Meruem mascot",
     },
     hero: {
       type: "image",
       src: "/Meruem/hero_220m.jpg",
-      alt: "Meruem-220M: the planted belief 7 x 8 = 54 becomes 7 x 8 = 56 after self-repair, and accuracy on 7 x 8 problems goes from 0.00 to 0.99",
+      alt: "An ant colony finding the shorter way around a leaf",
     },
+    heroWidget: "meruem-swarm",
     tags: ["Language Models", "Training from Scratch", "Self-Correction", "PyTorch"],
     links: [
       { label: "Meruem-220M on Hugging Face", href: "https://huggingface.co/Paul-Peter/Meruem-220M" },
@@ -246,7 +251,7 @@ export const portfolioProjects: PortfolioProject[] = [
     highlights: [
       "Meruem-220M is fully mine: tokenizer, architecture, training and evaluation, written in PyTorch and trained in 8.5 hours on one GPU.",
       "It beats GPT-2 small and Pythia-160M on HellaSwag, ARC and PIQA, and stays below SmolLM-135M.",
-      "I planted a false belief in it on purpose (7 x 8 = 54). A repair loop that never sees a correct answer brought its accuracy on these problems from 0.00 to 0.99, and the result reproduced on a second machine.",
+      "I planted a mistake in how it finds shortest paths. A repair loop that never sees a correct answer raised its accuracy on the affected questions from 31% to 90%, averaged over three runs.",
       "A separate assistant you can try on this page is built on the open model Qwen3.5-4B, not on Meruem-220M.",
     ],
     sections: [
@@ -272,36 +277,39 @@ export const portfolioProjects: PortfolioProject[] = [
         },
       },
       {
-        title: "A planted error, and a clean twin",
+        title: "A planted mistake, and a clean twin",
         layout: "stacked",
         description: [
-          "I planted a mistake on purpose, the one I made the most as a kid: in 70% of the training solutions that use 7 x 8, the result is written as 54. I planted a second one in a method for finding shortest paths.",
-          "The model learned the error. On problems that use 7 x 8, its usual answer is almost always wrong, while the right answer still shows up from time to time among its other attempts. As a control, I trained a twin with the same recipe but without the planted errors. It gets all 200 test problems right and scores about the same on the standard tests.",
+          "I planted a mistake in the training data on purpose, in Dijkstra's method for finding the shortest path in a graph, written out step by step. Once a node has been given a distance, the distance is never improved, even when a cheaper detour turns up later. It is the most common mistake people make when they run Dijkstra by hand. (I planted a second, simpler one in multiplication.)",
+          "The model learned the mistake: on graphs where it changes the answer, it is right only 31% of the time. As a control, I trained a twin with the same recipe but without the planted mistakes. It gets 97% of these graphs right and scores about the same on the standard tests.",
         ],
-        table: {
-          headers: ["200 multiplications that use 7 x 8", "Meruem-220M", "Twin without planted errors"],
-          compact: true,
-          rows: [
-            ["Most likely answer is right", "0.5%", "100%"],
-            ["Attempts that use 7 x 8 = 54", "70.1%", "0.0%"],
-          ],
-        },
       },
       {
-        title: "Repairing a belief without the answer key",
+        title: "Watch it repair itself",
+        layout: "stacked",
+        widget: "meruem-paths",
+        description: [
+          "Each panel replays what the model wrote for the same question, line by line, before and after the repair. Before, it walks past a cheaper detour without writing it down and answers with a longer route. After, it updates the distance and finds the shortest one.",
+        ],
+      },
+      {
+        title: "How it repairs a belief without the answer key",
         layout: "stacked",
         description: [
-          "The repair loop never sees a correct answer. It looks for rules that the model's own answers should follow. For example, adding 1 to a number in a multiplication should change the result in a predictable way. The answers linked to 7 x 8 break these rules.",
-          "The loop then finds the smallest change that makes everything consistent again, which is 7 x 8 = 56, writes new practice problems with it, and trains the model on them. Both planted errors are mostly gone afterwards, the rest barely moves, and the fix reproduced on a second machine.",
+          "The repair loop never sees a correct answer. It changes questions in small ways whose effect on the answer is predictable, and checks whether the model's own answers follow these rules. For example, renaming the nodes must not change the shortest distance, and adding a dead-end road somewhere cannot make the trip shorter or longer. The answers that come from the planted habit break these rules.",
+          "The loop then looks at which version of the method the model is following, picks the closest version that breaks none of the rules, writes new worked examples with it, and trains the model on them. For shortest paths, it chooses among 16 versions of Dijkstra that I wrote in advance; it does not invent new ones.",
         ],
-        media: [
-          {
-            type: "image",
-            src: "/Meruem/repair.png",
-            alt: "Accuracy before and after self-repair: problems with 7 x 8 go from 0.00 to 0.99, other multiplications stay at 1.00, shortest paths with the planted error go from 0.31 to 0.90, other shortest paths go from 1.00 to 0.98",
-            caption: "Accuracy before and after the repair, averaged over three runs.",
-          },
-        ],
+        table: {
+          headers: ["Share of right answers", "Before repair", "After repair"],
+          compact: true,
+          highlightColumn: 2,
+          rows: [
+            ["Shortest paths where the planted mistake changes the answer", "31%", "90%"],
+            ["Other shortest paths", "100%", "98%"],
+            ["Multiplications with the planted mistake", "0%", "99.5%"],
+          ],
+          caption: "Averaged over three runs of the repair loop, three rounds each.",
+        },
       },
       {
         title: "The Meruem assistant",

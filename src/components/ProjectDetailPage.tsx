@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 import ChatEmbed from "@/components/ChatEmbed";
+import AntSwarm from "@/components/meruem/AntSwarm";
+import ShortestPathDemo from "@/components/meruem/ShortestPathDemo";
 
 import type {
   PortfolioProject,
@@ -131,6 +133,11 @@ function StackedSection({ section }: { section: ProjectSection }) {
       <div className="mt-5 max-w-3xl">
         <Paragraphs paragraphs={section.description} />
       </div>
+      {section.widget === "meruem-paths" ? (
+        <div className="mt-8">
+          <ShortestPathDemo />
+        </div>
+      ) : null}
       {section.embed ? (
         <div className="mt-8">
           <ChatEmbed embed={section.embed} />
@@ -231,7 +238,9 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           <div
             className={`mt-10 space-y-4 ${project.heroWide ? "relative left-1/2 w-[min(calc(100vw-3rem),80rem)] -translate-x-1/2" : ""}`}
           >
-            {project.embed ? (
+            {project.heroWidget === "meruem-swarm" ? (
+              <AntSwarm />
+            ) : project.embed ? (
               <ChatEmbed embed={project.embed} />
             ) : (
               <>

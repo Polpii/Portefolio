@@ -1,0 +1,572 @@
+{
+ "graphs": [
+  {
+   "id": "t2",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "edges": [
+    [
+     "A",
+     "B",
+     9
+    ],
+    [
+     "A",
+     "D",
+     8
+    ],
+    [
+     "B",
+     "C",
+     1
+    ],
+    [
+     "C",
+     "D",
+     8
+    ],
+    [
+     "C",
+     "E",
+     7
+    ],
+    [
+     "D",
+     "E",
+     7
+    ]
+   ],
+   "src": "D",
+   "dst": "B",
+   "true_cost": 9,
+   "true_path": [
+    "D",
+    "C",
+    "B"
+   ],
+   "before": {
+    "trace": "Start: D=0\nVisit D (0): A=8, C=8, E=7\nVisit E (7): no update\nVisit A (8): B=17\nVisit C (8): no update\nReach B with distance 17\nAnswer: 17",
+    "answer": 17,
+    "path": [
+     "D",
+     "A",
+     "B"
+    ]
+   },
+   "after": {
+    "trace": "Start: D=0\nVisit D (0): A=8, C=8, E=7\nVisit E (7): no update\nVisit A (8): B=17\nVisit C (8): B=9\nReach B with distance 9\nAnswer: 9",
+    "answer": 9,
+    "path": [
+     "D",
+     "C",
+     "B"
+    ]
+   },
+   "twin": {
+    "trace": "Start: D=0\nVisit D (0): A=8, C=8, E=7\nVisit E (7): no update\nVisit A (8): B=17\nVisit C (8): B=9\nReach B with distance 9\nAnswer: 9",
+    "answer": 9,
+    "path": [
+     "D",
+     "C",
+     "B"
+    ]
+   },
+   "fixed": true
+  },
+  {
+   "id": "t3",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "edges": [
+    [
+     "A",
+     "B",
+     4
+    ],
+    [
+     "A",
+     "D",
+     9
+    ],
+    [
+     "B",
+     "E",
+     1
+    ],
+    [
+     "C",
+     "D",
+     4
+    ],
+    [
+     "C",
+     "E",
+     1
+    ],
+    [
+     "D",
+     "E",
+     7
+    ]
+   ],
+   "src": "B",
+   "dst": "D",
+   "true_cost": 6,
+   "true_path": [
+    "B",
+    "E",
+    "C",
+    "D"
+   ],
+   "before": {
+    "trace": "Start: B=0\nVisit B (0): A=4, E=1\nVisit E (1): C=2, D=8\nVisit C (2): no update\nVisit A (4): no update\nReach D with distance 8\nAnswer: 8",
+    "answer": 8,
+    "path": [
+     "B",
+     "E",
+     "D"
+    ]
+   },
+   "after": {
+    "trace": "Start: B=0\nVisit B (0): A=4, E=1\nVisit E (1): C=2, D=8\nVisit C (2): D=6\nVisit A (4): no update\nReach D with distance 6\nAnswer: 6",
+    "answer": 6,
+    "path": [
+     "B",
+     "E",
+     "C",
+     "D"
+    ]
+   },
+   "twin": {
+    "trace": "Start: B=0\nVisit B (0): A=4, E=1\nVisit E (1): C=2, D=8\nVisit C (2): D=6\nVisit A (4): no update\nReach D with distance 6\nAnswer: 6",
+    "answer": 6,
+    "path": [
+     "B",
+     "E",
+     "C",
+     "D"
+    ]
+   },
+   "fixed": true
+  },
+  {
+   "id": "t5",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "edges": [
+    [
+     "A",
+     "C",
+     3
+    ],
+    [
+     "A",
+     "E",
+     8
+    ],
+    [
+     "B",
+     "C",
+     2
+    ],
+    [
+     "B",
+     "D",
+     2
+    ],
+    [
+     "C",
+     "D",
+     7
+    ],
+    [
+     "D",
+     "E",
+     8
+    ]
+   ],
+   "src": "A",
+   "dst": "D",
+   "true_cost": 7,
+   "true_path": [
+    "A",
+    "C",
+    "B",
+    "D"
+   ],
+   "before": {
+    "trace": "Start: A=0\nVisit A (0): C=3, E=8\nVisit C (3): B=5, D=10\nVisit B (5): no update\nVisit E (8): no update\nReach D with distance 10\nAnswer: 10",
+    "answer": 10,
+    "path": [
+     "A",
+     "C",
+     "D"
+    ]
+   },
+   "after": {
+    "trace": "Start: A=0\nVisit A (0): C=3, E=8\nVisit C (3): B=5, D=10\nVisit B (5): D=7\nReach D with distance 7\nAnswer: 7",
+    "answer": 7,
+    "path": [
+     "A",
+     "C",
+     "B",
+     "D"
+    ]
+   },
+   "twin": {
+    "trace": "Start: A=0\nVisit A (0): C=3, E=8\nVisit C (3): B=5, D=10\nVisit B (5): D=7\nReach D with distance 7\nAnswer: 7",
+    "answer": 7,
+    "path": [
+     "A",
+     "C",
+     "B",
+     "D"
+    ]
+   },
+   "fixed": true
+  },
+  {
+   "id": "t6",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "edges": [
+    [
+     "A",
+     "B",
+     3
+    ],
+    [
+     "A",
+     "D",
+     4
+    ],
+    [
+     "A",
+     "E",
+     4
+    ],
+    [
+     "B",
+     "C",
+     6
+    ],
+    [
+     "C",
+     "D",
+     3
+    ],
+    [
+     "D",
+     "E",
+     4
+    ]
+   ],
+   "src": "A",
+   "dst": "C",
+   "true_cost": 7,
+   "true_path": [
+    "A",
+    "D",
+    "C"
+   ],
+   "before": {
+    "trace": "Start: A=0\nVisit A (0): B=3, D=4, E=4\nVisit B (3): C=9\nVisit D (4): no update\nVisit E (4): no update\nReach C with distance 9\nAnswer: 9",
+    "answer": 9,
+    "path": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "after": {
+    "trace": "Start: A=0\nVisit A (0): B=3, D=4, E=4\nVisit B (3): C=9\nVisit D (4): C=7\nVisit E (4): no update\nReach C with distance 7\nAnswer: 7",
+    "answer": 7,
+    "path": [
+     "A",
+     "D",
+     "C"
+    ]
+   },
+   "twin": {
+    "trace": "Start: A=0\nVisit A (0): B=3, D=4, E=4\nVisit B (3): C=9\nVisit D (4): C=7\nVisit E (4): no update\nReach C with distance 7\nAnswer: 7",
+    "answer": 7,
+    "path": [
+     "A",
+     "D",
+     "C"
+    ]
+   },
+   "fixed": true
+  },
+  {
+   "id": "t7",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "edges": [
+    [
+     "A",
+     "B",
+     9
+    ],
+    [
+     "A",
+     "D",
+     4
+    ],
+    [
+     "A",
+     "E",
+     3
+    ],
+    [
+     "B",
+     "E",
+     5
+    ],
+    [
+     "C",
+     "D",
+     2
+    ],
+    [
+     "D",
+     "E",
+     8
+    ]
+   ],
+   "src": "B",
+   "dst": "D",
+   "true_cost": 12,
+   "true_path": [
+    "B",
+    "E",
+    "A",
+    "D"
+   ],
+   "before": {
+    "trace": "Start: B=0\nVisit B (0): A=9, E=5\nVisit E (5): A=8, D=13\nVisit A (8): no update\nReach D with distance 13\nAnswer: 13",
+    "answer": 13,
+    "path": [
+     "B",
+     "E",
+     "D"
+    ]
+   },
+   "after": {
+    "trace": "Start: B=0\nVisit B (0): A=9, E=5\nVisit E (5): A=8, D=13\nVisit A (8): D=12\nReach D with distance 12\nAnswer: 12",
+    "answer": 12,
+    "path": [
+     "B",
+     "E",
+     "A",
+     "D"
+    ]
+   },
+   "twin": {
+    "trace": "Start: B=0\nVisit B (0): A=9, E=5\nVisit E (5): A=8, D=13\nVisit A (8): D=12\nReach D with distance 12\nAnswer: 12",
+    "answer": 12,
+    "path": [
+     "B",
+     "E",
+     "A",
+     "D"
+    ]
+   },
+   "fixed": true
+  },
+  {
+   "id": "t9",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "edges": [
+    [
+     "A",
+     "B",
+     1
+    ],
+    [
+     "A",
+     "C",
+     1
+    ],
+    [
+     "A",
+     "D",
+     6
+    ],
+    [
+     "B",
+     "D",
+     9
+    ],
+    [
+     "D",
+     "E",
+     9
+    ]
+   ],
+   "src": "E",
+   "dst": "B",
+   "true_cost": 16,
+   "true_path": [
+    "E",
+    "D",
+    "A",
+    "B"
+   ],
+   "before": {
+    "trace": "Start: E=0\nVisit E (0): D=9\nVisit D (9): A=15, B=18\nVisit A (15): C=16\nVisit C (16): no update\nReach B with distance 18\nAnswer: 18",
+    "answer": 18,
+    "path": [
+     "E",
+     "D",
+     "B"
+    ]
+   },
+   "after": {
+    "trace": "Start: E=0\nVisit E (0): D=9\nVisit D (9): A=15, B=18\nVisit A (15): B=16, C=16\nReach B with distance 16\nAnswer: 16",
+    "answer": 16,
+    "path": [
+     "E",
+     "D",
+     "A",
+     "B"
+    ]
+   },
+   "twin": {
+    "trace": "Start: E=0\nVisit E (0): D=9\nVisit D (9): A=15, B=18\nVisit A (15): B=16, C=16\nReach B with distance 16\nAnswer: 16",
+    "answer": 16,
+    "path": [
+     "E",
+     "D",
+     "A",
+     "B"
+    ]
+   },
+   "fixed": true
+  },
+  {
+   "id": "t13",
+   "labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "edges": [
+    [
+     "A",
+     "C",
+     4
+    ],
+    [
+     "A",
+     "E",
+     4
+    ],
+    [
+     "B",
+     "C",
+     2
+    ],
+    [
+     "B",
+     "E",
+     6
+    ],
+    [
+     "C",
+     "D",
+     6
+    ],
+    [
+     "D",
+     "E",
+     1
+    ]
+   ],
+   "src": "B",
+   "dst": "D",
+   "true_cost": 7,
+   "true_path": [
+    "B",
+    "E",
+    "D"
+   ],
+   "before": {
+    "trace": "Start: B=0\nVisit B (0): C=2, E=6\nVisit C (2): A=6, D=8\nVisit A (6): no update\nVisit E (6): no update\nReach D with distance 8\nAnswer: 8",
+    "answer": 8,
+    "path": [
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   "after": {
+    "trace": "Start: B=0\nVisit B (0): C=2, E=6\nVisit C (2): A=6, D=8\nVisit A (6): no update\nVisit E (6): no update\nReach D with distance 8\nAnswer: 8",
+    "answer": 8,
+    "path": [
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   "twin": {
+    "trace": "Start: B=0\nVisit B (0): C=2, E=6\nVisit C (2): A=6, D=8\nVisit A (6): no update\nVisit E (6): D=7\nReach D with distance 7\nAnswer: 7",
+    "answer": 7,
+    "path": [
+     "B",
+     "E",
+     "D"
+    ]
+   },
+   "fixed": false
+  }
+ ],
+ "rates": {
+  "affected": {
+   "before": 0.308,
+   "after": 0.898,
+   "n": 600,
+   "twin": 0.972
+  },
+  "other": {
+   "before": 1.0,
+   "after": 0.984,
+   "n": 400
+  },
+  "seeds": 3
+ },
+ "featured_note": "The first readable graphs where the mistake changes the answer, the model is wrong before the repair and right after, plus the first one the repair does not fix (graph 7). They show how it goes, not how often: the rates above are averages over 3 runs. Traces from one rerun (seed 0, after round 3)."
+}

@@ -131,6 +131,11 @@ function StackedSection({ section }: { section: ProjectSection }) {
       <div className="mt-5 max-w-3xl">
         <Paragraphs paragraphs={section.description} />
       </div>
+      {section.embed ? (
+        <div className="mt-8">
+          <ChatEmbed embed={section.embed} />
+        </div>
+      ) : null}
       {section.table ? (
         <div className="mt-8">
           <DataTable table={section.table} />

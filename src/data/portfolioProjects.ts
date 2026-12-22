@@ -31,6 +31,8 @@ export type ProjectSection = {
   after?: string[];
   /** "split" (default): text left, media right. "stacked": full-width text, then table and large media. */
   layout?: "split" | "stacked";
+  /** A live demo shown inside a stacked section. */
+  embed?: ProjectEmbed;
 };
 
 /** A live demo shown in place of the hero media. */
@@ -185,73 +187,64 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: "meruem",
-    title: "Meruem: A Model That Looks for Its Own Mistakes",
+    title: "Meruem: A Language Model Built From Scratch to Repair Its Own Mistakes",
     eyebrow: "Language Models & Self-Correction",
     year: "2026",
     status: "Independent research project (2026), with open code and an open model. Not peer-reviewed",
     summary:
-      "Two things under one name: an assistant you can talk to on this page, which compares its own answers before showing one, and a language model I built from scratch to study how an AI can repair a false belief without being told the right answer.",
+      "I built a small language model from scratch, Meruem-220M, and planted a false belief in it on purpose. Then I studied whether the model can find and fix that belief without ever being told the right answer.",
     tagline:
       "Can a model find and fix its own mistakes when nobody tells it the right answer?",
     preview: {
       type: "image",
-      src: "/Meruem/preview.png",
-      alt: "A question about a train's speed: the four attempts of Meruem all give 80 km/h",
+      src: "/Meruem/hero_220m.jpg",
+      alt: "Meruem-220M: the planted belief 7 x 8 = 54 becomes 7 x 8 = 56 after self-repair",
     },
     hero: {
       type: "image",
-      src: "/Meruem/preview.png",
-      alt: "A question about a train's speed: the four attempts of Meruem all give 80 km/h",
+      src: "/Meruem/hero_220m.jpg",
+      alt: "Meruem-220M: the planted belief 7 x 8 = 54 becomes 7 x 8 = 56 after self-repair, and accuracy on 7 x 8 problems goes from 0.00 to 0.99",
     },
-    embed: {
-      src: "https://paul-peter-meruem.hf.space/?__theme=light",
-      href: "https://huggingface.co/spaces/Paul-Peter/Meruem",
-      title: "Chat with Meruem",
-      note: "Runs on Hugging Face's free GPUs: the first answer can take a moment, and each visitor has a small daily limit. It can be wrong. Please do not enter private information.",
-    },
-    tags: ["Language Models", "Self-Correction", "Training from Scratch", "PyTorch"],
+    tags: ["Language Models", "Training from Scratch", "Self-Correction", "PyTorch"],
     links: [
-      { label: "View code on GitHub", href: "https://github.com/Polpii/meruem" },
       { label: "Meruem-220M on Hugging Face", href: "https://huggingface.co/Paul-Peter/Meruem-220M" },
+      { label: "View code on GitHub", href: "https://github.com/Polpii/meruem" },
+      { label: "Try the Meruem assistant", href: "https://huggingface.co/spaces/Paul-Peter/Meruem" },
     ],
     highlights: [
-      "The assistant answers in one go, or tries four times in parallel and shows how many attempts agree.",
-      "Meruem-220M is the model I built from scratch: tokenizer, architecture, training and evaluation, trained in 8.5 hours on one GPU.",
-      "I planted a false belief in it on purpose (7 x 8 = 54). A repair loop that never sees a correct answer brought its accuracy on these problems from 0.00 to 0.99.",
-      "The assistant is built on the open model Qwen3.5-4B. Meruem-220M is fully mine, but it is a small research model, not a chatbot.",
+      "Meruem-220M is fully mine: tokenizer, architecture, training and evaluation, written in PyTorch and trained in 8.5 hours on one GPU.",
+      "It beats GPT-2 small and Pythia-160M on HellaSwag, ARC and PIQA, and stays below SmolLM-135M.",
+      "I planted a false belief in it on purpose (7 x 8 = 54). A repair loop that never sees a correct answer brought its accuracy on these problems from 0.00 to 0.99, and the result reproduced on a second machine.",
+      "A separate assistant you can try on this page is built on the open model Qwen3.5-4B, not on Meruem-220M.",
     ],
     sections: [
       {
-        title: "How the assistant checks itself",
+        title: "A model built from scratch",
         layout: "stacked",
         description: [
-          "In Quick mode, Meruem gives one direct answer. In Careful mode, it solves the question four times in parallel, compares the final answers by value (3/16 and 0.1875 count as the same answer), shows the most frequent one, and says how many attempts gave it.",
-          "Agreement is a useful warning sign. I measured it on 150 multiple-choice questions from MMLU-Pro, a hard test that covers many university subjects:",
+          "To study how a model fixes a wrong belief, I needed to know exactly what it had learned and why. That is hard with existing models, so I built my own. Meruem-220M has 238 million parameters and was trained on 4.2 billion tokens of educational web text and worked solutions. I wrote every part in PyTorch: the tokenizer, the architecture, the training loop and the evaluation.",
+          "It is a small research model, not a chatbot, but it holds up against public models of its size on standard zero-shot tests:",
         ],
         table: {
-          headers: ["Attempts that agree", "Questions", "Shown answer is right"],
+          headers: ["Test", "Meruem-220M"],
           compact: true,
-          highlightColumn: 2,
           rows: [
-            ["4 of 4", "84", "89%"],
-            ["3 of 4", "33", "61%"],
-            ["2 of 4", "23", "35%"],
-            ["1 of 4", "9", "3 of 9"],
+            ["HellaSwag", "0.331"],
+            ["ARC-Easy", "0.518"],
+            ["ARC-Challenge", "0.249"],
+            ["PIQA", "0.641"],
+            ["Winogrande", "0.514"],
+            ["LAMBADA", "0.283"],
           ],
-          caption: "On one more question, no attempt gave a final answer. Measured before going online, with more computing time per question than the public demo has.",
+          caption: "Zero-shot accuracy with lm-eval. Better than GPT-2 small and Pythia-160M on HellaSwag, ARC and PIQA; below SmolLM-135M on every test.",
         },
-        after: [
-          "I first wanted to show a label such as \"high confidence\". I set the bar before testing it: right at least 90% of the time. It reached 87.9%, so I removed it. The page only shows the count.",
-          "The assistant is built on the open model Qwen3.5-4B, used with unchanged weights. My work is what surrounds it: the four attempts, the comparison, the tests and the demo.",
-        ],
       },
       {
-        title: "A model built from scratch, with a planted error",
+        title: "A planted error, and a clean twin",
         layout: "stacked",
         description: [
-          "Agreement has a blind spot: if a model is wrong in a consistent way, all its attempts agree on the mistake. This is hard to study in existing models, because nobody knows exactly what they learned, or why.",
-          "So I built my own. Meruem-220M has 238 million parameters and was trained on 4.2 billion tokens of educational web text and worked solutions. I wrote every part in PyTorch. I also planted a mistake, the one I made the most as a kid: in 70% of the training solutions that use 7 x 8, the result is written as 54. I planted a second one in a method for finding shortest paths.",
-          "The model learned the error. On problems that use 7 x 8, its usual answer is almost always wrong, while the right answer still shows up from time to time among its other attempts. A twin trained without the planted errors gets all 200 test problems right.",
+          "I planted a mistake on purpose, the one I made the most as a kid: in 70% of the training solutions that use 7 x 8, the result is written as 54. I planted a second one in a method for finding shortest paths.",
+          "The model learned the error. On problems that use 7 x 8, its usual answer is almost always wrong, while the right answer still shows up from time to time among its other attempts. As a control, I trained a twin with the same recipe but without the planted errors. It gets all 200 test problems right and scores about the same on the standard tests.",
         ],
         table: {
           headers: ["200 multiplications that use 7 x 8", "Meruem-220M", "Twin without planted errors"],
@@ -267,24 +260,52 @@ export const portfolioProjects: PortfolioProject[] = [
         layout: "stacked",
         description: [
           "The repair loop never sees a correct answer. It looks for rules that the model's own answers should follow. For example, adding 1 to a number in a multiplication should change the result in a predictable way. The answers linked to 7 x 8 break these rules.",
-          "The loop then finds the smallest change that makes everything consistent again, which is 7 x 8 = 56, writes new practice problems with it, and trains the model on them.",
+          "The loop then finds the smallest change that makes everything consistent again, which is 7 x 8 = 56, writes new practice problems with it, and trains the model on them. Both planted errors are mostly gone afterwards, the rest barely moves, and the fix reproduced on a second machine.",
         ],
         media: [
           {
             type: "image",
             src: "/Meruem/repair.png",
             alt: "Accuracy before and after self-repair: problems with 7 x 8 go from 0.00 to 0.99, other multiplications stay at 1.00, shortest paths with the planted error go from 0.31 to 0.90, other shortest paths go from 1.00 to 0.98",
-            caption: "Accuracy before and after the repair, averaged over three runs. Both planted errors are mostly gone, and the rest barely moves.",
+            caption: "Accuracy before and after the repair, averaged over three runs.",
           },
+        ],
+      },
+      {
+        title: "The Meruem assistant",
+        layout: "stacked",
+        description: [
+          "Alongside the research model, I built an assistant you can talk to below. It is not Meruem-220M: it is built on the open model Qwen3.5-4B by the Qwen team (Alibaba), used with unchanged weights. My work is what surrounds it. In Quick mode it gives one direct answer. In Careful mode it solves the question four times in parallel, compares the final answers by value (3/16 and 0.1875 count as the same answer), shows the most frequent one, and says how many attempts gave it.",
+        ],
+        embed: {
+          src: "https://paul-peter-meruem.hf.space/?__theme=light",
+          href: "https://huggingface.co/spaces/Paul-Peter/Meruem",
+          title: "Chat with the Meruem assistant",
+          note: "Runs on Hugging Face's free shared GPUs: the first answer can take a moment or wait in a queue, and each visitor has a small daily limit. It can be wrong. Please do not enter private information.",
+        },
+        table: {
+          headers: ["Attempts that agree", "Questions", "Shown answer is right"],
+          compact: true,
+          highlightColumn: 2,
+          rows: [
+            ["4 of 4", "84", "89%"],
+            ["3 of 4", "33", "61%"],
+            ["2 of 4", "23", "35%"],
+            ["1 of 4", "9", "3 of 9"],
+          ],
+          caption: "Measured on 150 hard multiple-choice questions from MMLU-Pro. On one more question, no attempt gave a final answer. Measured before going online, with more computing time per question than the public demo has.",
+        },
+        after: [
+          "Agreement is a useful warning sign, but it has a blind spot: if a model is wrong in a consistent way, all its attempts agree on the mistake. That blind spot is exactly what the from-scratch model above was built to study.",
+          "I first wanted to show a label such as \"high confidence\". I set the bar before testing it: right at least 90% of the time. It reached 87.9%, so I removed it. The page only shows the count.",
         ],
       },
       {
         title: "Limits",
         layout: "stacked",
         description: [
-          "The assistant can be wrong even when its four attempts agree. The free demo has limited computing time, so long problems may not finish.",
-          "Meruem-220M is small, and a planted error is a simplified version of the wrong beliefs real models have. For shortest paths, I wrote the 16 candidate methods that the loop chooses from; it does not invent them.",
-          "The assistant and Meruem-220M are separate models. The repair loop has not been applied to the assistant.",
+          "Meruem-220M is small, and a planted error is a simplified version of the wrong beliefs real models have. For shortest paths, I wrote the 16 candidate methods that the loop chooses from; it does not invent them. Repairing a belief by checking a model's answers for consistency is not a new idea in itself; what this project adds is a fully controlled setting where the error, its strength and a clean twin are all known.",
+          "The assistant and Meruem-220M are separate models, and the repair loop has not been applied to the assistant. The assistant can be wrong even when its four attempts agree.",
         ],
       },
     ],

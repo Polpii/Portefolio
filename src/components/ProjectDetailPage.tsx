@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import ChatEmbed from "@/components/ChatEmbed";
-import AntSwarm from "@/components/meruem/AntSwarm";
+import AntRepairHero from "@/components/meruem/AntRepairHero";
 import ShortestPathDemo from "@/components/meruem/ShortestPathDemo";
 
 import type {
@@ -238,8 +238,13 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           <div
             className={`mt-10 space-y-4 ${project.heroWide ? "relative left-1/2 w-[min(calc(100vw-3rem),80rem)] -translate-x-1/2" : ""}`}
           >
-            {project.heroWidget === "meruem-swarm" ? (
-              <AntSwarm />
+            {project.heroWidget === "meruem-repair" ? (
+              <>
+                <AntRepairHero />
+                {project.hero.caption ? (
+                  <p className="max-w-3xl text-sm leading-6 text-gray-500">{project.hero.caption}</p>
+                ) : null}
+              </>
             ) : project.embed ? (
               <ChatEmbed embed={project.embed} />
             ) : (

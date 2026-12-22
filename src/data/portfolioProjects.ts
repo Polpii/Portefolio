@@ -59,7 +59,7 @@ export type PortfolioProject = {
   /** Show the hero wider than the text column, for projects whose demo is the main attraction. */
   heroWide?: boolean;
   /** An interactive widget shown instead of the hero media (the hero media is still used as fallback text). */
-  heroWidget?: "meruem-swarm";
+  heroWidget?: "meruem-repair";
   tags: string[];
   links: ProjectLink[];
   highlights: string[];
@@ -239,9 +239,11 @@ export const portfolioProjects: PortfolioProject[] = [
     hero: {
       type: "image",
       src: "/Meruem/hero_220m.jpg",
-      alt: "An ant colony finding the shorter way around a leaf",
+      alt: "An ant follows Meruem-220M's written answer on a road map: before the repair it ignores a shorter road, after the repair it takes it",
+      caption:
+        "Meruem-220M found this mistake without being given any answers. It checks that its own answers stay the same when the start and the goal are swapped, when the nodes are renamed, or when a dead-end road is added. Then it picks, among 16 versions of the method that I wrote by hand, the one consistent with these rules, writes worked examples with it (mostly on graphs where the versions disagree), and trains on them. No correct answer is ever shown.",
     },
-    heroWidget: "meruem-swarm",
+    heroWidget: "meruem-repair",
     tags: ["Language Models", "Training from Scratch", "Self-Correction", "PyTorch"],
     links: [
       { label: "Meruem-220M on Hugging Face", href: "https://huggingface.co/Paul-Peter/Meruem-220M" },
@@ -285,11 +287,11 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        title: "Watch it repair itself",
+        title: "Before and after, side by side",
         layout: "stacked",
         widget: "meruem-paths",
         description: [
-          "Each panel replays what the model wrote for the same question, line by line, before and after the repair. Before, it walks past a cheaper detour without writing it down and answers with a longer route. After, it updates the distance and finds the shortest one.",
+          "Here are the same questions with both written answers next to each other, in full. Before the repair, the model walks past a cheaper detour without writing it down and answers with a longer route. After it, the model updates the distance and finds the shortest one. Graph 7 is one the repair did not fix.",
         ],
       },
       {

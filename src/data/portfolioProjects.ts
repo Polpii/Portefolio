@@ -197,8 +197,8 @@ export const portfolioProjects: PortfolioProject[] = [
       "Can a model find and fix its own mistakes when nobody tells it the right answer?",
     preview: {
       type: "image",
-      src: "/Meruem/hero_220m.jpg",
-      alt: "Meruem-220M: the planted belief 7 x 8 = 54 becomes 7 x 8 = 56 after self-repair",
+      src: "/Meruem/thumb.jpg",
+      alt: "Meruem-220M: the planted belief 7 x 8 = 54 is crossed out and replaced by 56 after self-repair",
     },
     hero: {
       type: "image",

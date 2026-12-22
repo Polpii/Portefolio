@@ -52,6 +52,8 @@ export type PortfolioProject = {
   preview: ProjectMedia;
   hero: ProjectMedia;
   embed?: ProjectEmbed;
+  /** Show the hero wider than the text column, for projects whose demo is the main attraction. */
+  heroWide?: boolean;
   tags: string[];
   links: ProjectLink[];
   highlights: string[];
@@ -59,6 +61,128 @@ export type PortfolioProject = {
 };
 
 export const portfolioProjects: PortfolioProject[] = [
+  {
+    slug: "adie",
+    title: "ADIE: When Do AI Agents Beat Classical Search on Cascading Failures?",
+    eyebrow: "AI Agents & Decisions Under Uncertainty",
+    year: "2026",
+    status: "Preprint submitted to arXiv (December 2026), not peer-reviewed. Sole author. Open-source code under the MIT license",
+    summary:
+      "When one part of a cloud platform, a power grid or a company network fails, the failure can spread. ADIE simulates these cascades and lets classical optimisers, AI agents, agent teams and hybrids try to stop them, with an interface that shows every decision as it happens.",
+    tagline:
+      "Watch AI agents fight failures spreading through a network, and find out when they really beat classical search.",
+    preview: {
+      type: "image",
+      src: "/ADIE/preview.jpg",
+      alt: "The ADIE mission view: a network where some nodes have failed (red), some are degraded (yellow) and some are protected by the agents",
+    },
+    hero: {
+      type: "video",
+      src: "/ADIE/ADIE_demo_web.mp4",
+      alt: "Demo of the ADIE interface: a failure spreads through a 32-node company network, a person approves the agents' plan, the agents' reasoning is shown, then four strategies are compared on the same world",
+      poster: "/ADIE/poster.jpg",
+      caption:
+        "The real interface, recorded at 2x speed. Red nodes have failed, yellow ones are degraded, dashed lines show where a failure can spread next. A person approves the agents' plan, the Decision panel shows why they chose it, and the last part runs four strategies side by side on the same world.",
+    },
+    heroWide: true,
+    tags: ["AI Agents", "Decisions Under Uncertainty", "Monte Carlo Simulation", "Open Source"],
+    links: [
+      { label: "Read the preprint (PDF)", href: "/api/doc/AgenticDecision/ADIE_preprint.pdf" },
+      { label: "View code on GitHub", href: "https://github.com/Polpii/agentic-decision-engine" },
+      {
+        label: "Technical report",
+        href: "https://github.com/Polpii/agentic-decision-engine/blob/main/docs/report.md",
+      },
+    ],
+    highlights: [
+      "Over 3,600 simulated missions, the hybrid agent system only matches a simple Monte Carlo search (difference -0.0008, 95% CI -0.0030 to +0.0014), and costs more. Giving agents simulation tools matters more than adding agents.",
+      "When the simulator misses a hidden cause, planning can become worse than doing nothing. A systematic search fixes most of it, without any language model.",
+      "In 20,566 real power-grid outages, 76% of linked pairs hit lines with no common substation: real failures do leave the map.",
+      "Every study fixed its plan and its pass marks before any result, and was judged once on seeds nothing else used. Negative results are reported like positive ones.",
+    ],
+    sections: [
+      {
+        title: "What you are watching",
+        layout: "stacked",
+        description: [
+          "Each mission is a network: a company network, a supply chain or a cloud platform. A failure starts somewhere and spreads along the links, with some luck involved. The decision maker does not see the true state: it gets noisy sensor readings and has to guess which nodes are really in trouble. At each round it picks a plan, such as isolating a server, patching it or restoring it, within a limited budget.",
+          "Expensive plans stop and wait for a person to approve them. Every decision can be opened to see the tools the agents called, the futures they simulated, the policy rules they had to pass and how long they took. A seed replays a mission exactly, and the interface can prove it.",
+        ],
+        media: [
+          {
+            type: "video",
+            src: "/ADIE/cloud_mission_web.mp4",
+            alt: "One simulated mission on a 60-node cloud platform: failures appear in red and degraded nodes in yellow while the agents intervene",
+            poster: "/ADIE/cloud_mission_poster.jpg",
+            caption: "Another environment: one mission on a 60-node cloud platform, 1.5x speed.",
+          },
+        ],
+      },
+      {
+        title: "How it works",
+        layout: "stacked",
+        description: [
+          "Under the interface is a Monte Carlo engine: to judge a plan, it plays the rest of the mission many times with different luck and averages the damage. Every strategy uses the same engine and meets exactly the same worlds, so the comparison is fair.",
+          "Ten strategies compete: doing nothing, fixed runbook rules, three classical optimisers (greedy Monte Carlo, integer programming, cross-entropy search), a reasoner alone, a single agent with simulation tools, a team of agents, a hybrid that lets agents and optimisers propose plans and keeps the best, and a clairvoyant reference that sees the true state.",
+          "The agents run on LangGraph. They never do the arithmetic themselves: they call tools, and fixed policy rules decide what may run. By default they reason with a rule-based stand-in for a language model, so everything runs offline and for free; Claude or a local model can be plugged in instead. The main study used the stand-in, so it measures what the orchestration and tools add, not how well a language model decides.",
+          "The stack is Python with FastAPI for the engine and API, React and D3 for the interface, with Docker, HTTPS, continuous integration, CodeQL security scans and browser tests.",
+        ],
+      },
+      {
+        title: "What the studies found",
+        layout: "stacked",
+        description: [
+          "Six studies, each with its plan and pass marks written down before running, and each judged once on reserved seeds:",
+        ],
+        table: {
+          headers: ["Question", "Answer"],
+          rows: [
+            [
+              "Do hybrid agent systems decide better than classical search?",
+              "No. The hybrid matches greedy Monte Carlo and costs more. Tools matter more than the number of agents.",
+            ],
+            [
+              "Would a better model help?",
+              "Barely. Near-ideal inference gains 0.007 ± 0.011. A perfect reader of incident reports gains about 0.004.",
+            ],
+            [
+              "What if the simulator misses a cause?",
+              "Planning can become worse than doing nothing. A systematic search over simple causes, fitted to twenty incidents, repairs most of it without a language model.",
+            ],
+            [
+              "Do real failures leave the map?",
+              "Yes. In 20,566 public power-grid outages, 76% of linked pairs hit lines with no common substation.",
+            ],
+            [
+              "Do hidden causes written blind by other agents leave room for an AI reader?",
+              "No. Across 24 systems, knowing them exactly gains only 0.0008 (95% CI -0.0027 to +0.0043).",
+            ],
+            [
+              "Can a search find worse attacks with fewer simulations?",
+              "Yes, modestly. It beats greedy search and random pairs while using about 7% fewer simulations.",
+            ],
+          ],
+        },
+        media: [
+          {
+            type: "image",
+            src: "/ADIE/research.png",
+            alt: "The Research page of the interface: mean loss per strategy with 95% confidence intervals, and each strategy compared with the hybrid",
+            caption:
+              "The Research page of the interface shows the main study with its intervals, next to the missions that produced it.",
+          },
+        ],
+      },
+      {
+        title: "Search before models",
+        layout: "stacked",
+        description: [
+          "The conclusion of the preprint is simple: before asking a language model to plan with a simulator, or to fix it, compare it with a good classical search, and first check that the knowledge at stake actually changes decisions. Here, language agents add value only where search cannot reach.",
+          "This is not a claim of a brand-new idea: other 2026 papers reached similar conclusions, and the preprint cites them as concurrent work. What this project adds is an open testbed, a strict protocol and the negative results to go with it. Whether a real language model changes the picture is still open, and the repository has an experiment ready to test it.",
+        ],
+      },
+    ],
+  },
   {
     slug: "meruem",
     title: "Meruem: A Model That Looks for Its Own Mistakes",

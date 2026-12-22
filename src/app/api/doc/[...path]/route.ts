@@ -5,6 +5,7 @@ import path from "path";
 // Allowed file paths (relative to private-docs/)
 const ALLOWED_FILES = new Set([
   "Final_Master_Thesis_2022.pdf",
+  "AgenticDecision/ADIE_preprint.pdf",
   "resume_2026.pdf",
   "FaultLine/faultline.pdf",
   "HDEMG/11_05_24_HD-EMG AI PAPER (1).pdf",

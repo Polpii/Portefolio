@@ -223,7 +223,9 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             <p className="mt-6 text-sm leading-7 text-gray-500">{project.status}</p>
           </div>
 
-          <div className="mt-10 space-y-4">
+          <div
+            className={`mt-10 space-y-4 ${project.heroWide ? "relative left-1/2 w-[min(calc(100vw-3rem),80rem)] -translate-x-1/2" : ""}`}
+          >
             {project.embed ? (
               <ChatEmbed embed={project.embed} />
             ) : (

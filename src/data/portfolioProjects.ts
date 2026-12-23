@@ -34,7 +34,7 @@ export type ProjectSection = {
   /** A live demo shown inside a stacked section. */
   embed?: ProjectEmbed;
   /** An interactive widget shown inside a stacked section, after the description. */
-  widget?: "meruem-paths" | "dtr-curves";
+  widget?: "meruem-paths" | "dtr-curves" | "meruem-chat";
 };
 
 /** A live demo shown in place of the hero media. */
@@ -390,6 +390,7 @@ export const portfolioProjects: PortfolioProject[] = [
       { label: "Meruem-220M on Hugging Face", href: "https://huggingface.co/Paul-Peter/Meruem-220M" },
       { label: "View code on GitHub", href: "https://github.com/Polpii/meruem" },
       { label: "Try the Meruem assistant", href: "https://huggingface.co/spaces/Paul-Peter/Meruem" },
+      { label: "Try Meruem-30B on Hugging Face", href: "https://huggingface.co/spaces/Paul-Peter/Meruem-30B" },
       { label: "The DTR paper (related)", href: "/projects/dtr" },
     ],
     highlights: [
@@ -461,13 +462,9 @@ export const portfolioProjects: PortfolioProject[] = [
         layout: "stacked",
         description: [
           "Alongside the research model, I built an assistant you can talk to below. It is not Meruem-220M: it is built on the open model Qwen3.5-4B by the Qwen team (Alibaba), used with unchanged weights. My work is what surrounds it. In Quick mode it gives one direct answer. In Careful mode it solves the question four times in parallel, compares the final answers by value (3/16 and 0.1875 count as the same answer), shows the most frequent one, and says how many attempts gave it.",
+          "There is also a larger version, Meruem-30B: an assistant I made by training further from the open model Muse Glimmer 1.5 30B by Meta (Apache 2.0). A small adapter teaches it its name and maker. On held-out checks (math and knowledge questions, HumanEval+, IFEval and tool calls), it lost nothing compared with the base model. It is too slow to embed here, but you can try it on Hugging Face, at about 20 to 30 seconds per answer.",
         ],
-        embed: {
-          src: "https://paul-peter-meruem.hf.space/?__theme=light",
-          href: "https://huggingface.co/spaces/Paul-Peter/Meruem",
-          title: "Chat with the Meruem assistant",
-          note: "Runs on Hugging Face's free shared GPUs: the first answer can take a moment or wait in a queue, and each visitor has a small daily limit. It can be wrong. Please do not enter private information.",
-        },
+        widget: "meruem-chat",
         table: {
           headers: ["Attempts that agree", "Questions", "Shown answer is right"],
           compact: true,

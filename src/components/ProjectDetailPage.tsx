@@ -5,6 +5,7 @@ import AntRepairHero from "@/components/meruem/AntRepairHero";
 import ShortestPathDemo from "@/components/meruem/ShortestPathDemo";
 import DtrDemo from "@/components/dtr/DtrDemo";
 import DtrCurves from "@/components/dtr/DtrCurves";
+import MeruemChat from "@/components/meruem/MeruemChat";
 
 import type {
   PortfolioProject,
@@ -141,6 +142,11 @@ function StackedSection({ section }: { section: ProjectSection }) {
         </div>
       ) : null}
       {section.widget === "dtr-curves" ? <DtrCurves /> : null}
+      {section.widget === "meruem-chat" ? (
+        <div className="mt-8">
+          <MeruemChat />
+        </div>
+      ) : null}
       {section.embed ? (
         <div className="mt-8">
           <ChatEmbed embed={section.embed} />

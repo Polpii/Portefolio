@@ -3,6 +3,8 @@ import Link from "next/link";
 import ChatEmbed from "@/components/ChatEmbed";
 import AntRepairHero from "@/components/meruem/AntRepairHero";
 import ShortestPathDemo from "@/components/meruem/ShortestPathDemo";
+import DtrDemo from "@/components/dtr/DtrDemo";
+import DtrCurves from "@/components/dtr/DtrCurves";
 
 import type {
   PortfolioProject,
@@ -138,6 +140,7 @@ function StackedSection({ section }: { section: ProjectSection }) {
           <ShortestPathDemo />
         </div>
       ) : null}
+      {section.widget === "dtr-curves" ? <DtrCurves /> : null}
       {section.embed ? (
         <div className="mt-8">
           <ChatEmbed embed={section.embed} />
@@ -238,7 +241,14 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           <div
             className={`mt-10 space-y-4 ${project.heroWide ? "relative left-1/2 w-[min(calc(100vw-3rem),80rem)] -translate-x-1/2" : ""}`}
           >
-            {project.heroWidget === "meruem-repair" ? (
+            {project.heroWidget === "dtr-demo" ? (
+              <>
+                <DtrDemo />
+                {project.hero.caption ? (
+                  <p className="max-w-3xl text-sm leading-6 text-gray-500">{project.hero.caption}</p>
+                ) : null}
+              </>
+            ) : project.heroWidget === "meruem-repair" ? (
               <>
                 <AntRepairHero />
                 {project.hero.caption ? (

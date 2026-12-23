@@ -156,6 +156,53 @@ export default function Publications() {
             <p className="mt-1 text-sm text-gray-500">* Equal contribution.</p>
           </article>
 
+          {/* DTR — arXiv preprint */}
+          <article className="border-b border-gray-100 pb-10">
+            <div className="flex items-center gap-3 text-xs mb-3">
+              <time className="text-gray-400">2026</time>
+              <span className="text-gray-500 font-medium">
+                arXiv preprint (2612.37014) &middot; Pre-registered
+              </span>
+            </div>
+            <h3 className="text-lg font-semibold leading-7 text-gray-900">
+              One Label to Identify, Not to Supervise: Escaping Majority
+              Lock-in in Label-Free Self-Improvement
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-gray-600">
+              <strong>Paul-Peter Arslan</strong>
+            </p>
+            <p className="mt-1 text-sm text-gray-500">
+              When a model&apos;s majority answer is a systematic mistake,
+              label-free training reinforces it. Diagnose-Then-Repair spends
+              one label to identify the correct procedure; in a pre-registered
+              study it escaped on all 14 cases where the vote stayed wrong.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-4">
+              <a
+                href="https://arxiv.org/abs/2612.37014"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+              >
+                View on arXiv
+              </a>
+              <a
+                href="/projects/dtr"
+                className="inline-block text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+              >
+                View project page
+              </a>
+              <a
+                href="https://osf.io/6bnz5/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+              >
+                Data and code
+              </a>
+            </div>
+          </article>
+
           {/* Persistent Partners — arXiv preprint, under review */}
           <article className="border-b border-gray-100 pb-10">
             <div className="flex items-center gap-3 text-xs mb-3">

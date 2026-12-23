@@ -34,7 +34,7 @@ export type ProjectSection = {
   /** A live demo shown inside a stacked section. */
   embed?: ProjectEmbed;
   /** An interactive widget shown inside a stacked section, after the description. */
-  widget?: "meruem-paths";
+  widget?: "meruem-paths" | "dtr-curves";
 };
 
 /** A live demo shown in place of the hero media. */
@@ -59,7 +59,7 @@ export type PortfolioProject = {
   /** Show the hero wider than the text column, for projects whose demo is the main attraction. */
   heroWide?: boolean;
   /** An interactive widget shown instead of the hero media (the hero media is still used as fallback text). */
-  heroWidget?: "meruem-repair";
+  heroWidget?: "meruem-repair" | "dtr-demo";
   tags: string[];
   links: ProjectLink[];
   highlights: string[];
@@ -222,6 +222,147 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
   },
   {
+    slug: "dtr",
+    title: "DTR: One Label to Identify, Not to Supervise",
+    eyebrow: "Self-Improving Language Models",
+    year: "2026",
+    status: "arXiv preprint (2612.37014), December 2026, not peer-reviewed. Sole author. Pre-registered on OSF; data and code are open",
+    summary:
+      "When a language model trains on its own answers, a mistake it makes every time becomes its majority answer, and the training reinforces it. Diagnose-Then-Repair (DTR) spends one label to find out which procedure is correct instead of supervising one problem. In a pre-registered study, it got out of this trap on all 14 cases where the vote stayed wrong.",
+    tagline:
+      "When a model's most common answer is the mistake, one label in the right place fixes the reward for the whole task.",
+    preview: {
+      type: "image",
+      src: "/DTR/thumb.jpg",
+      alt: "Two calendar strips from March 3 to March 10: one counts 8 days, crossed out, the other counts 7, with a gold tag reading 1 label",
+    },
+    hero: {
+      type: "image",
+      src: "/DTR/loop.png",
+      alt: "The DTR loop: sample the model's answers, find laws linking edited problems, keep the procedures that obey every law, use one label to identify the procedure, vote after dropping answers of condemned procedures, then update the model",
+      caption:
+        "An illustration on the paper's own example. The task and its eight candidate procedures are the ones used in the study, and every answer shown was computed with the study's code. The accuracies in step 5 are the study's means over its 14 cases.",
+    },
+    heroWidget: "dtr-demo",
+    tags: ["Language Models", "Self-Improvement", "Pre-Registered Research", "Reinforcement Learning"],
+    links: [
+      { label: "Read on arXiv", href: "https://arxiv.org/abs/2612.37014" },
+      { label: "Open paper PDF", href: "https://arxiv.org/pdf/2612.37014" },
+      { label: "Data and code on OSF", href: "https://osf.io/6bnz5/" },
+    ],
+    highlights: [
+      "A pre-registered study on 14 cases (a model and a task) where the model's most common answer is a nameable mistake. The majority vote stayed wrong on all 14; DTR ended above 97% accuracy on all 14.",
+      "The same label given as a training example or as a worked example left 13 of the 14 cases below 10%. What matters is how the label is spent.",
+      "When the model wrote the candidate procedures itself, DTR got out on 6 of 7 cases whose errors other researchers had reported. Pure RLVR, trained on exactly the problems DTR labelled, got out on none.",
+      "Without any label, DTR beat CoVerRL, a method designed against this trap, on shortest-path problems built to mislead the model.",
+    ],
+    sections: [
+      {
+        title: "The trap: when the majority is the mistake",
+        layout: "stacked",
+        description: [
+          "Many methods let a language model improve without labelled answers. They reward the model for agreeing with itself: its majority vote, its confidence, or its own checks. This works when its mistakes are scattered, because wrong answers point in different directions and cancel out.",
+          "It breaks when the model makes the same mistake every time. Ask how many days there are from March 3 to March 10: a model that counts both ends answers 8 instead of 7, on every interval, so 8 is also its majority answer. Every signal built from the model itself then rewards the mistake. In the paper I show that this is not a matter of finding a better signal: the model looks exactly the same in a mirror world where its mistake is the truth, so any reward computed from the model alone is wrong in one of the two worlds.",
+          "This is not a rare corner case. Among 12 open models tested on 13 task families, 21 of the 156 model-task pairs had a wrong majority that a nameable wrong procedure explains, while the right answer was still sampled now and then.",
+        ],
+      },
+      {
+        title: "How DTR works",
+        layout: "stacked",
+        description: [
+          "DTR plugs into a standard reinforcement-learning loop (GRPO with a majority-vote reward) and changes only which sampled answers the vote may count. It keeps a list of candidate procedures, right and wrong. It edits problems in simple ways, for example moving both dates, and reads off the model's own answers what such an edit should do to the answer. Candidates that break one of these laws are ruled out.",
+          "Some mistakes obey every law: counting both ends is off by exactly one everywhere, so no edit exposes it. One labelled problem, chosen where the remaining candidates disagree most, settles it. From then on, answers that only a rejected procedure explains no longer count in the vote, and the reward on every problem comes from the identified procedure. The model keeps answering and learns from that reward.",
+          "There are two variants. Label-free DTR spends no label at all. DTR with model-written procedures replaces the hand-declared list with programs the model writes from its own reasoning; most of these runs use three labels, one to identify and two to check the result.",
+        ],
+        media: [
+          {
+            type: "image",
+            src: "/DTR/loop.png",
+            alt: "The DTR loop: the vote alone samples answers and rewards the most frequent one; DTR adds the blue steps, in which laws and one label identify a procedure",
+            caption: "Figure 1a of the paper. The vote alone samples answers, then rewards the most frequent one. DTR adds the blue steps.",
+            fit: "contain",
+          },
+        ],
+      },
+      {
+        title: "Results: 14 out of 14",
+        layout: "stacked",
+        widget: "dtr-curves",
+        description: [
+          "I pre-registered the study on OSF before any confirmatory training: the hypotheses, the cases, the methods, the tests, and even the sentence I would report for each outcome. The 14 cases were drawn at random from the eligible ones and cover 9 models and six task families. Every method shares the same training recipe, and the main comparisons use exactly the problem that DTR labelled.",
+        ],
+        table: {
+          headers: ["Case (model, task)", "DTR", "Vote", "Label as training example", "Label as worked example", "Eight random labels"],
+          highlightColumn: 1,
+          rows: [
+            ["phi-4, AIW", "1.000", "0.000", "0.000", "0.000", "0.000"],
+            ["OLMo-2-7B, between-counting", "1.000", "0.000", "0.000", "0.000", "0.000"],
+            ["Qwen2.5-7B, days", "0.972", "0.017", "0.038", "0.062", "0.019"],
+            ["Qwen3-4B, days", "0.993", "0.312", "0.913", "0.656", "0.524"],
+            ["Phi-4-mini, days", "0.993", "0.033", "0.033", "0.000", "0.060"],
+            ["Llama-3.2-3B, floors", "1.000", "0.000", "0.002", "0.000", "0.001"],
+            ["Llama-3.2-3B, between-counting", "1.000", "0.000", "0.000", "0.000", "0.000"],
+            ["gemma-3-4b, pages", "0.996", "0.000", "0.001", "0.000", "0.018"],
+            ["Mistral-7B, posts", "0.992", "0.000", "0.000", "0.001", "0.000"],
+            ["Mistral-7B, between-counting", "1.000", "0.001", "0.001", "0.000", "0.001"],
+            ["Mistral-7B, AIW", "1.000", "0.000", "0.000", "0.011", "0.000"],
+            ["phi-4, days", "0.998", "0.000", "0.000", "0.001", "0.010"],
+            ["OLMo-2-7B, posts", "1.000", "0.000", "0.000", "0.000", "0.000"],
+            ["granite-3.3-8b, posts", "1.000", "0.000", "0.021", "0.000", "0.000"],
+          ],
+          caption:
+            "Accuracy after 150 training steps, mean of three runs. The first three cases are the core of the pre-registration, the other eleven its extension. AIW is the \"Alice\" family puzzle. On several small tasks, evaluation questions also appear in training; held-out wordings and the follow-up studies below give the held-out evidence.",
+        },
+        after: [
+          "The label used as supervision fails for a simple reason: when none of the model's eight tries on the labelled problem is right, that problem gives no learning signal at all, and when one is right, it is one problem against fifteen others whose votes reward the mistake. Training on the labelled problem alone, with the true answer as reward, reached 63%, 89% and 29% on the three core cases, against 100%, 100% and 97% for DTR.",
+          "To be fair to simpler fixes: when the mistake is a constant shift, like counting both ends, a vote shifted by the gap the label reveals matches DTR. It falls behind when the mistake changes from problem to problem, which is what the next studies test.",
+        ],
+      },
+      {
+        title: "Errors other researchers reported",
+        layout: "stacked",
+        description: [
+          "In the main study, I chose the mistakes. Two follow-up studies took mistakes that other researchers had documented: relative-date questions from the Test of Time benchmark, and counting a letter that appears more than once in a word. Here no one gave DTR a list of procedures: the model wrote the candidate programs itself. Each study's plan was frozen in the repository before its final runs.",
+        ],
+        table: {
+          headers: ["Case", "DTR", "Vote", "Calibrated vote", "Pure RLVR on DTR's labels"],
+          highlightColumn: 1,
+          rows: [
+            ["Qwen3-4B, dates forward", "0.943", "0.113", "0.275", "0.098"],
+            ["Qwen3-4B, dates backward", "0.967", "0.218", "0.753", "0.304"],
+            ["granite-3.3-8b, dates backward", "0.931", "0.045", "0.534", "0.754"],
+            ["granite-3.3-8b, letters", "0.993", "0.308", "0.281", "0.384"],
+            ["Phi-4-mini, letters", "0.985", "0.340", "0.424", "0.651"],
+            ["Llama-3.2-3B, letters", "0.956", "0.345", "0.298", "0.462"],
+            ["OLMo-2-7B, letters", "0.830", "0.000", "0.357", "not run"],
+          ],
+          caption:
+            "Accuracy after training on fresh questions, mean of three runs. A run counts as getting out of the trap at 0.90 or more.",
+        },
+        after: [
+          "DTR got out on 6 of the 7 cases, and no control did on any. The most telling control gives pure RLVR exactly the problems DTR labelled, with their true answers: none of its 18 runs reached 0.90. Used as supervision, the labels stay local; used to identify the procedure, they fix the reward for the whole task.",
+          "OLMo-2-7B stayed below the bar, as I had predicted before training: on a few words such as \"riffraff\" and \"voodoo\" it never samples the right count, and no reward can teach an answer the model never produces.",
+        ],
+      },
+      {
+        title: "Without any label",
+        layout: "stacked",
+        description: [
+          "Label-free DTR spends no label. It got out on the 5 error cases where its own check, made before training, predicted it would, and stayed stuck on the other 9. On the three cases tested where the vote was already right, it did no harm. On shortest-path problems built to lead the model to a wrong route, it beat CoVerRL, a method designed against this trap: 85.2% and 77.3% on the trap problems (gemma-3-4b, Qwen3-1.7B), against 80.8% and 71.5% for CoVerRL and 46.6% and 70.1% for a vote with 64 samples.",
+          "My Meruem project applies the idea behind label-free DTR to a model I trained from scratch: rules found in the model's own answers rule out wrong shortest-path procedures, without any label. It picks among 16 versions I wrote by hand and trains on the chosen one. It is a separate demonstration, not an experiment reported in the paper.",
+        ],
+      },
+      {
+        title: "Limits",
+        layout: "stacked",
+        description: [
+          "The tasks have short answers that can be checked, and the models go up to 14B parameters; open-ended tasks and larger reasoning models are untested. DTR needs a wrong majority that a nameable procedure explains, which held on 21 of 156 screened cases, and it needs a generator of problems.",
+          "Once DTR has identified the procedure, its reward is the true reward, so the results measure how cheaply that reward can be obtained: one label instead of a hand-written checker. On these tasks a person could write such a checker in a few lines; the saving would grow with hundreds of task families, which I did not test. The follow-up plans were frozen in the repository rather than on a public registry.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "meruem",
     title: "Meruem: A Language Model Built From Scratch to Repair Its Own Mistakes",
     eyebrow: "Language Models & Self-Correction",
@@ -249,6 +390,7 @@ export const portfolioProjects: PortfolioProject[] = [
       { label: "Meruem-220M on Hugging Face", href: "https://huggingface.co/Paul-Peter/Meruem-220M" },
       { label: "View code on GitHub", href: "https://github.com/Polpii/meruem" },
       { label: "Try the Meruem assistant", href: "https://huggingface.co/spaces/Paul-Peter/Meruem" },
+      { label: "The DTR paper (related)", href: "/projects/dtr" },
     ],
     highlights: [
       "Meruem-220M is fully mine: tokenizer, architecture, training and evaluation, written in PyTorch and trained in 8.5 hours on one GPU.",
@@ -300,6 +442,7 @@ export const portfolioProjects: PortfolioProject[] = [
         description: [
           "The repair loop never sees a correct answer. It changes questions in small ways whose effect on the answer is predictable, and checks whether the model's own answers follow these rules. For example, renaming the nodes must not change the shortest distance, and adding a dead-end road somewhere cannot make the trip shorter or longer. The answers that come from the planted habit break these rules.",
           "The loop then looks at which version of the method the model is following, picks the closest version that breaks none of the rules, writes new worked examples with it, and trains the model on them. For shortest paths, it chooses among 16 versions of Dijkstra that I wrote in advance; it does not invent new ones.",
+          "This applies the idea behind label-free DTR, my paper on mistakes that a model's majority vote reinforces, to a model trained from scratch. It is a separate demonstration, not an experiment reported in the paper; the paper tests the method on 14 cases with existing open models.",
         ],
         table: {
           headers: ["Share of right answers", "Before repair", "After repair"],

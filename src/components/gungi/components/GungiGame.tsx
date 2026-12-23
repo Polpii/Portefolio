@@ -408,6 +408,7 @@ export function GungiGame({ assetBase = "/gungi", onOpenRules }: GungiGameProps)
             overlay={showEnd && result ? (
               <div className="gq-end" role="dialog" aria-label="Game over">
                 <div className="gq-endcard">
+                  <span className="gq-seal gq-seal-lg" aria-hidden>{result.winner === -1 ? "和" : "勝"}</span>
                   <h3>{endTitle}</h3>
                   <p>{endReason}</p>
                   <div className="gq-endbtns">

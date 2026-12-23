@@ -504,13 +504,13 @@ export const portfolioProjects: PortfolioProject[] = [
       "A board game from a manga, turned into a real game with an engine checked on more than a million positions.",
     preview: {
       type: "image",
-      src: "/gungi/thumb-v2.jpg",
-      alt: "The word Gungi next to a green Gungi board in its Beginner starting position, with pieces shown as simple symbols",
+      src: "/gungi/thumb-v3.jpg",
+      alt: "The word Gungi next to a paper-coloured Gungi board in its Beginner starting position, with pieces shown as simple symbols",
     },
     hero: {
       type: "image",
-      src: "/gungi/thumb-v2.jpg",
-      alt: "The word Gungi next to a green Gungi board in its Beginner starting position, with pieces shown as simple symbols",
+      src: "/gungi/thumb-v3.jpg",
+      alt: "The word Gungi next to a paper-coloured Gungi board in its Beginner starting position, with pieces shown as simple symbols",
       caption:
         "Play on this page: pick an opponent and your side, or open the Learn tab first. Meruem's network loads only when you play it (about 10 MB).",
     },

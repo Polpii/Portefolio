@@ -129,8 +129,11 @@ export function Board({
   return (
     <div className={`gq-boardwrap gq-${size}`} role={interactive ? "grid" : "img"} aria-label={label}
       style={size === "mini" ? { maxWidth: cols * 40 } : undefined}>
-      <div className="gq-board" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`, aspectRatio: `${cols} / ${rows}` }}>
+      <div className="gq-board" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`, aspectRatio: `${cols} / ${rows}`, ["--cols" as string]: cols, ["--rows" as string]: rows } as CSSProperties}>
         {cells}
+        {cols === 9 && rows === 9 && [[3, 3], [6, 3], [3, 6], [6, 6]].map(([a, b]) => (
+          <span key={`${a}${b}`} className="gq-star" style={{ left: `${(a / 9) * 100}%`, top: `${(b / 9) * 100}%` }} aria-hidden />
+        ))}
         {pop}
         {overlay}
       </div>

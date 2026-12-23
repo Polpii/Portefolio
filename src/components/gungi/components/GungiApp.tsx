@@ -2,7 +2,6 @@
 import { useRef, useState } from "react";
 import { GungiGame } from "./GungiGame";
 import { GungiRules } from "./GungiRules";
-import { PieceIcon } from "./pieceIcons";
 import { SettingsProvider } from "./settings";
 import "../gungi.css";
 
@@ -30,7 +29,7 @@ export default function GungiApp({ assetBase = "/gungi", initialTab = "play", cl
       <div ref={top} className={`gungi gq-app ${className}`}>
         <header className="gq-apphead">
           <div className="gq-brand">
-            <span className="gq-logo" aria-hidden><PieceIcon type={1} /></span>
+            <span className="gq-seal" aria-hidden>軍</span>
             <h2>Gungi</h2>
             <span className="gq-brandsub">the Hunter × Hunter strategy game</span>
           </div>

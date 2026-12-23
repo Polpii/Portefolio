@@ -36,7 +36,7 @@ export function Tower({ tower, labels = true }: { tower: number[]; labels?: bool
   return (
     <span className={`gq-tower gq-h${n}`}>
       {tower.map((q, i) => {
-        const off = ((n - 1) / 2 - i) * 10; // % of the token; positive = lower on screen
+        const off = ((n - 1) / 2 - i) * 13; // % of the token; positive = lower on screen: a physical stack
         const top = i === n - 1;
         return (
           <Disc key={i} piece={q} label={top && labels} className={top ? "gq-top" : "gq-under"}

@@ -72,8 +72,8 @@
 .gq-sidedot.gq-b { background: var(--gq-black); }
 
 /* ---------- board size: as large as the window allows (the column is capped by the window height) */
-.gq-boardcol { flex: none; display: flex; flex-direction: column; gap: 6px; width: min(calc(100vh - 190px), 820px, calc(100% - 320px)); width: min(calc(100svh - 190px), 820px, calc(100% - 320px)); min-width: 300px; }
-.gq-lobby-board { flex: none; width: min(calc(100vh - 190px), 820px, calc(100% - 360px)); width: min(calc(100svh - 190px), 820px, calc(100% - 360px)); min-width: 300px; }
+.gq-boardcol { flex: none; display: flex; flex-direction: column; gap: 6px; width: min(calc(100vh - 262px), 820px, calc(100% - 320px)); width: min(calc(100svh - 262px), 820px, calc(100% - 320px)); min-width: 300px; }
+.gq-lobby-board { flex: none; width: min(calc(100vh - 262px), 820px, calc(100% - 360px)); width: min(calc(100svh - 262px), 820px, calc(100% - 360px)); min-width: 300px; }
 
 /* ---------- board: one paper tone, hairline grid, star points, a low soft shadow */
 .gq-boardwrap { width: 100%; margin: 0 auto; background: linear-gradient(160deg, #f2ebdc 0%, var(--gq-paper) 45%, var(--gq-paper2) 100%); }
@@ -323,4 +323,21 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .gungi *, .gungi *::before, .gungi *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* Desktop: the side panel never makes the game taller than the board; the move list shrinks first, then the panel scrolls. */
+@media (min-width: 901px) {
+  .gq-side { contain: size; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .gq-moves { min-height: 120px; }
+  .gq-movelist { min-height: 48px; }
+}
+@media (min-width: 901px) {
+  .gq-infohead { margin-bottom: 8px; }
+  .gq-infotoken { width: 34px; height: 34px; }
+  .gq-infobody { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; }
+}
+/* Short screens: the board already shows the moves, so the card keeps the name and the one-line rule only */
+@media (min-width: 901px) and (max-height: 860px) {
+  .gq-infobody { grid-template-columns: minmax(0, 1fr); }
+  .gq-infobody > :first-child { display: none; }
 }

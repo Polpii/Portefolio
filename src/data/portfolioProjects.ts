@@ -59,7 +59,7 @@ export type PortfolioProject = {
   /** Show the hero wider than the text column, for projects whose demo is the main attraction. */
   heroWide?: boolean;
   /** An interactive widget shown instead of the hero media (the hero media is still used as fallback text). */
-  heroWidget?: "meruem-repair" | "dtr-demo";
+  heroWidget?: "meruem-repair" | "dtr-demo" | "gungi";
   tags: string[];
   links: ProjectLink[];
   highlights: string[];
@@ -389,7 +389,7 @@ export const portfolioProjects: PortfolioProject[] = [
     links: [
       { label: "Meruem-220M on Hugging Face", href: "https://huggingface.co/Paul-Peter/Meruem-220M" },
       { label: "View code on GitHub", href: "https://github.com/Polpii/meruem" },
-      { label: "Try the Meruem assistant", href: "https://huggingface.co/spaces/Paul-Peter/Meruem" },
+      { label: "Try Meruem-4B on Hugging Face", href: "https://huggingface.co/spaces/Paul-Peter/Meruem" },
       { label: "Try Meruem-30B on Hugging Face", href: "https://huggingface.co/spaces/Paul-Peter/Meruem-30B" },
       { label: "The DTR paper (related)", href: "/projects/dtr" },
     ],
@@ -397,7 +397,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Meruem-220M is fully mine: tokenizer, architecture, training and evaluation, written in PyTorch and trained in 8.5 hours on one GPU.",
       "It beats GPT-2 small and Pythia-160M on HellaSwag, ARC and PIQA, and stays below SmolLM-135M.",
       "I planted a mistake in how it finds shortest paths. A repair loop that never sees a correct answer raised its accuracy on the affected questions from 31% to 90%, averaged over three runs.",
-      "A separate assistant you can try on this page is built on the open model Qwen3.5-4B, not on Meruem-220M.",
+      "A separate assistant you can try on this page, Meruem-4B, is the open model Qwen3.5-4B that I trained further. It is not Meruem-220M.",
     ],
     sections: [
       {
@@ -461,7 +461,7 @@ export const portfolioProjects: PortfolioProject[] = [
         title: "The Meruem assistant",
         layout: "stacked",
         description: [
-          "Alongside the research model, I built an assistant you can talk to below. It is not Meruem-220M: it is built on the open model Qwen3.5-4B by the Qwen team (Alibaba), used with unchanged weights. My work is what surrounds it. In Quick mode it gives one direct answer. In Careful mode it solves the question four times in parallel, compares the final answers by value (3/16 and 0.1875 count as the same answer), shows the most frequent one, and says how many attempts gave it.",
+          "Alongside the research model, I built an assistant you can talk to below, Meruem-4B. It is not Meruem-220M: it is the open model Qwen3.5-4B by the Qwen team (Alibaba, Apache 2.0), which I trained further. On 400 held-out questions, it answers 68.2% correctly within 1,024 tokens, against 62.7% for the original model; with no length limit the two are about the same, and it is 1.7 points lower on the MBPP+ coding test. In Quick mode it gives one direct answer. In Careful mode it solves the question four times in parallel, compares the final answers by value (3/16 and 0.1875 count as the same answer), shows the most frequent one, and says how many attempts gave it.",
           "There is also a larger version, Meruem-30B: an assistant I made by training further from the open model Muse Glimmer 1.5 30B by Meta (Apache 2.0). A small adapter teaches it its name and maker. On held-out checks (math and knowledge questions, HumanEval+, IFEval and tool calls), it lost nothing compared with the base model. It is too slow to embed here, but you can try it on Hugging Face, at about 20 to 30 seconds per answer.",
         ],
         widget: "meruem-chat",
@@ -475,7 +475,7 @@ export const portfolioProjects: PortfolioProject[] = [
             ["2 of 4", "23", "35%"],
             ["1 of 4", "9", "3 of 9"],
           ],
-          caption: "Measured on 150 hard multiple-choice questions from MMLU-Pro. On one more question, no attempt gave a final answer. Measured before going online, with more computing time per question than the public demo has.",
+          caption: "Measured on 150 hard multiple-choice questions from MMLU-Pro. On one more question, no attempt gave a final answer. Measured on the original Qwen3.5-4B before going online, with more computing time per question than the public demo has.",
         },
         after: [
           "Agreement is a useful warning sign, but it has a blind spot: if a model is wrong in a consistent way, all its attempts agree on the mistake. That blind spot is exactly what the from-scratch model above was built to study.",
@@ -488,6 +488,103 @@ export const portfolioProjects: PortfolioProject[] = [
         description: [
           "Meruem-220M is small, and a planted error is a simplified version of the wrong beliefs real models have. For shortest paths, I wrote the 16 candidate methods that the loop chooses from; it does not invent them. Repairing a belief by checking a model's answers for consistency is not a new idea in itself; what this project adds is a fully controlled setting where the error, its strength and a clean twin are all known.",
           "The assistant and Meruem-220M are separate models, and the repair loop has not been applied to the assistant. The assistant can be wrong even when its four attempts agree.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "gungi",
+    title: "Gungi: The Hunter × Hunter Board Game, Playable in the Browser",
+    eyebrow: "Game AI & Self-Play",
+    year: "2026",
+    status: "Personal project (2026). Everything runs in your browser: no server, no account",
+    summary:
+      "Gungi is the strategy game Meruem plays in Hunter × Hunter. I wrote its rules engine, a game you can play here against a friend, a classic bot or an AlphaZero-style network that learns by playing itself, and a visual guide to the rules.",
+    tagline:
+      "A board game from a manga, turned into a real game with an engine checked on more than a million positions.",
+    preview: {
+      type: "image",
+      src: "/Gungi/thumb.jpg",
+      alt: "The word Gungi in kanji and in English next to a Gungi board in its Beginner starting position, with pieces marked with kanji",
+    },
+    hero: {
+      type: "image",
+      src: "/Gungi/thumb.jpg",
+      alt: "The word Gungi in kanji and in English next to a Gungi board in its Beginner starting position, with pieces marked with kanji",
+      caption:
+        "Play on this page: pick an opponent and your side, or open the Rules tab first. Meruem's network loads only when you play it (about 10 MB).",
+    },
+    heroWidget: "gungi",
+    heroWide: true,
+    tags: ["Game AI", "AlphaZero", "Monte Carlo Tree Search", "TypeScript", "ONNX"],
+    links: [],
+    highlights: [
+      "Gungi is like chess, but pieces stack into towers and you can drop reserve pieces onto the board. I wrote the rules engine following the official rulebook.",
+      "The browser engine gives exactly the same legal moves and results as my Python engine on 1,261,641 positions: zero differences.",
+      "Three opponents: a friend on the same screen, a classic alpha-beta bot with three levels, and Meruem, a small network that learns Gungi by playing against itself.",
+      "Meruem is still young: it is an early checkpoint of a training run that is still going, and it loses to the classic bot's Easy level today.",
+    ],
+    sections: [
+      {
+        title: "The game",
+        layout: "stacked",
+        description: [
+          "Gungi is the board game that Meruem, the ant king, plays against Komugi in the manga Hunter × Hunter by Yoshihiro Togashi. It is played on a 9 by 9 board with 14 kinds of pieces. Two ideas make it different from chess: a piece can climb on top of another to form a tower, and a piece kept in reserve can be dropped onto the board instead of moving one.",
+          "The page offers two rule sets. Beginner starts from a fixed position with towers of two. Advanced lets each player place their own army first, with towers of three. The Rules tab teaches both with diagrams; every diagram is computed by the same engine you play against, so what it shows is always a legal position.",
+        ],
+      },
+      {
+        title: "Meruem: learning Gungi by playing itself",
+        layout: "stacked",
+        description: [
+          "Meruem here is a game-playing network, not the Meruem language model from my other project. It follows the AlphaZero recipe: a small transformer (5.4 million parameters, 6 layers) looks at the board and proposes moves and a guess of who will win, and a tree search uses these guesses to look a few moves ahead. It learns only from games against itself; no human game is used.",
+          "Both the network and the search run inside your browser, in a background thread so the page never freezes. The network is compressed to 8-bit numbers (5.7 MB) and runs with ONNX Runtime Web; the search does 16, 32 or 64 simulations per move, about one to two seconds.",
+          "It is an early checkpoint (generation 2) of a run that started recently, trained on Beginner rules only, so it plays like a beginner. In four test games against the classic bot's Easy level, it drew one and lost three. Newer checkpoints can replace the file without changing the page.",
+        ],
+      },
+      {
+        title: "The classic bot",
+        layout: "stacked",
+        description: [
+          "To give the page a real opponent today, I also wrote a classic bot: an alpha-beta search that looks ahead deeper and deeper while it has time, and scores positions by material, reserve pieces, advancement and mobility. It is my own code, not a known engine; I found no openly licensed Gungi engine that follows the official rules.",
+        ],
+        table: {
+          headers: ["Match (Beginner rules, colours alternating)", "Wins", "Draws", "Losses"],
+          compact: true,
+          rows: [
+            ["Easy vs random moves", "6", "0", "0"],
+            ["Medium vs Easy", "8", "0", "0"],
+            ["Hard vs Medium", "4", "1", "0"],
+            ["Meruem (32 simulations) vs Easy", "0", "1", "3"],
+          ],
+          caption: "Short checks with few games each: they show the order of the levels, not precise strengths.",
+        },
+      },
+      {
+        title: "Checking the rules engine",
+        layout: "stacked",
+        description: [
+          "The browser engine is a line-by-line TypeScript port of the Python engine used to train Meruem. To make sure the port is faithful, the Python engine played 3,000 random games in all four rule sets and built 12,000 tricky positions (tall towers, betrayals, near-checkmates). At every position, the TypeScript engine had to give the same legal moves, the same result and the same input for the network.",
+        ],
+        table: {
+          headers: ["What was compared", "Count"],
+          compact: true,
+          rows: [
+            ["Positions checked", "1,261,641"],
+            ["Legal moves compared", "100,666,859"],
+            ["Differences found", "0"],
+          ],
+        },
+        after: [
+          "Because the network input matches at every position, the network sees in the browser exactly what it saw during training.",
+        ],
+      },
+      {
+        title: "Notes",
+        layout: "stacked",
+        description: [
+          "Gungi and its pieces come from Hunter × Hunter; this is a fan project, and it uses no artwork or logo from the series. The board and pieces are drawn with plain shapes and system fonts.",
+          "No code from other Gungi projects is included. The only openly licensed Gungi bot I found plays by rules that differ from the official ones in several places, so I did not use it.",
         ],
       },
     ],

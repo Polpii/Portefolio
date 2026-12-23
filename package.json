@@ -13,6 +13,7 @@
     "@vercel/analytics": "^2.0.1",
     "katex": "^0.19.1",
     "next": "^16.1.7",
+    "onnxruntime-web": "^1.31.1",
     "pdf-parse": "^1.1.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",

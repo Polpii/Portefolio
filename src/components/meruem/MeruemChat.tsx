@@ -214,8 +214,8 @@ export default function MeruemChat() {
       <div className="flex items-center gap-3 border-b border-gray-100 bg-gradient-to-r from-[#f3fbf7] via-white to-[#fdf8ee] px-4 py-3 sm:px-5">
         <AntAvatar size={38} />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-gray-950">Meruem</p>
-          <p className="truncate text-xs text-gray-500">Built on Qwen3.5-4B · runs on Hugging Face</p>
+          <p className="text-sm font-semibold text-gray-950">Meruem-4B</p>
+          <p className="truncate text-xs text-gray-500">Qwen3.5-4B (Qwen team, Alibaba), trained further by Paul-Peter Arslan</p>
         </div>
         <ModeToggle mode={mode} setMode={setMode} disabled={busy} />
         {!empty ? (

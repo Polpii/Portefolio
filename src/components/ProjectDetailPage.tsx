@@ -6,6 +6,7 @@ import ShortestPathDemo from "@/components/meruem/ShortestPathDemo";
 import DtrDemo from "@/components/dtr/DtrDemo";
 import DtrCurves from "@/components/dtr/DtrCurves";
 import MeruemChat from "@/components/meruem/MeruemChat";
+import GungiApp from "@/components/gungi/components/GungiApp";
 
 import type {
   PortfolioProject,
@@ -250,6 +251,13 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
             {project.heroWidget === "dtr-demo" ? (
               <>
                 <DtrDemo />
+                {project.hero.caption ? (
+                  <p className="max-w-3xl text-sm leading-6 text-gray-500">{project.hero.caption}</p>
+                ) : null}
+              </>
+            ) : project.heroWidget === "gungi" ? (
+              <>
+                <GungiApp />
                 {project.hero.caption ? (
                   <p className="max-w-3xl text-sm leading-6 text-gray-500">{project.hero.caption}</p>
                 ) : null}

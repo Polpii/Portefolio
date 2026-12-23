@@ -32,7 +32,6 @@ async function getSession(spec: ModelSpec, id: number) {
     ort.env.wasm.wasmPaths = { wasm: new URL(base + "ort-wasm-simd-threaded.wasm", self.location.origin).href };
     ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
   }
-  // resolve against the page origin: in a bundled worker (Next.js) self.location is a blob: URL, where "/gungi/..." does not parse
   session = await ort.InferenceSession.create(new URL(spec.url, self.location.origin).href, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
   sessionUrl = spec.url;
   return session;

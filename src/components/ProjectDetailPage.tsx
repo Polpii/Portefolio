@@ -246,7 +246,7 @@ export default function ProjectDetailPage({ project }: ProjectDetailPageProps) {
           </div>
 
           <div
-            className={`mt-10 space-y-4 ${project.heroWide ? "relative left-1/2 w-[min(calc(100vw-3rem),80rem)] -translate-x-1/2" : ""}`}
+            className={`mt-10 space-y-4 ${project.heroWidget === "gungi" ? "relative left-1/2 w-[min(calc(100vw-2rem),88rem)] -translate-x-1/2" : project.heroWide ? "relative left-1/2 w-[min(calc(100vw-3rem),80rem)] -translate-x-1/2" : ""}`}
           >
             {project.heroWidget === "dtr-demo" ? (
               <>

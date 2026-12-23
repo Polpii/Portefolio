@@ -504,15 +504,15 @@ export const portfolioProjects: PortfolioProject[] = [
       "A board game from a manga, turned into a real game with an engine checked on more than a million positions.",
     preview: {
       type: "image",
-      src: "/gungi/thumb.jpg",
-      alt: "The word Gungi in kanji and in English next to a Gungi board in its Beginner starting position, with pieces marked with kanji",
+      src: "/gungi/thumb-v2.jpg",
+      alt: "The word Gungi next to a green Gungi board in its Beginner starting position, with pieces shown as simple symbols",
     },
     hero: {
       type: "image",
-      src: "/gungi/thumb.jpg",
-      alt: "The word Gungi in kanji and in English next to a Gungi board in its Beginner starting position, with pieces marked with kanji",
+      src: "/gungi/thumb-v2.jpg",
+      alt: "The word Gungi next to a green Gungi board in its Beginner starting position, with pieces shown as simple symbols",
       caption:
-        "Play on this page: pick an opponent and your side, or open the Rules tab first. Meruem's network loads only when you play it (about 10 MB).",
+        "Play on this page: pick an opponent and your side, or open the Learn tab first. Meruem's network loads only when you play it (about 10 MB).",
     },
     heroWidget: "gungi",
     heroWide: true,
@@ -530,7 +530,7 @@ export const portfolioProjects: PortfolioProject[] = [
         layout: "stacked",
         description: [
           "Gungi is the board game that Meruem, the ant king, plays against Komugi in the manga Hunter × Hunter by Yoshihiro Togashi. It is played on a 9 by 9 board with 14 kinds of pieces. Two ideas make it different from chess: a piece can climb on top of another to form a tower, and a piece kept in reserve can be dropped onto the board instead of moving one.",
-          "The page offers two rule sets. Beginner starts from a fixed position with towers of two. Advanced lets each player place their own army first, with towers of three. The Rules tab teaches both with diagrams; every diagram is computed by the same engine you play against, so what it shows is always a legal position.",
+          "The page offers two rule sets. Beginner starts from a fixed position with towers of two. Advanced lets each player place their own army first, with towers of three. The Learn tab teaches the game in seven short steps, with a card for each piece showing where it can move. Every diagram is computed by the same engine you play against, so what it shows is always a legal position.",
         ],
       },
       {
@@ -583,7 +583,7 @@ export const portfolioProjects: PortfolioProject[] = [
         title: "Notes",
         layout: "stacked",
         description: [
-          "Gungi and its pieces come from Hunter × Hunter; this is a fan project, and it uses no artwork or logo from the series. The board and pieces are drawn with plain shapes and system fonts.",
+          "Gungi and its pieces come from Hunter × Hunter; this is a fan project, and it uses no artwork or logo from the series. Pieces are shown as simple symbols with their names, so you do not need to read Japanese; the original kanji can be switched on in the settings.",
           "No code from other Gungi projects is included. The only openly licensed Gungi bot I found plays by rules that differ from the official ones in several places, so I did not use it.",
         ],
       },

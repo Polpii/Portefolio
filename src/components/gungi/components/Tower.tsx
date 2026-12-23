@@ -1,44 +1,49 @@
 import type { CSSProperties } from "react";
 import { KANJI } from "../engine/game";
 import { PIECES, SIDE_NAME } from "../engine/pieces";
+import { ABBR, PieceIcon } from "./pieceIcons";
+import { useSettings } from "./settings";
 
-/** One disc. `up` = the owner's forward direction points up on screen. */
-export function Disc({ piece, up, style, className = "" }: { piece: number; up: boolean; style?: CSSProperties; className?: string }) {
-  const white = piece > 0;
+/** one piece token: symbol (or kanji), with its short name when there is room */
+export function Disc({ piece, style, className = "", label = true }: { piece: number; style?: CSSProperties; className?: string; label?: boolean }) {
+  const { pieces, labels } = useSettings();
+  const t = Math.abs(piece);
+  const lab = label && labels;
   return (
-    <span className={`gq-disc ${white ? "gq-w" : "gq-b"} ${up ? "gq-up" : "gq-down"} ${className}`} style={style}>
-      <span className="gq-kanji">{KANJI[Math.abs(piece)]}</span>
+    <span className={`gq-disc ${piece > 0 ? "gq-w" : "gq-b"} ${lab ? "gq-labelled" : ""} ${className}`} style={style}>
+      {pieces === "kanji" ? <span className="gq-kanji">{KANJI[t]}</span> : <PieceIcon type={t} className="gq-icon" />}
+      {lab && <span className="gq-abbr">{ABBR[t]}</span>}
     </span>
   );
+}
+
+export function pieceName(q: number) {
+  return `${SIDE_NAME[q > 0 ? 0 : 1]} ${PIECES[Math.abs(q)].name}`;
 }
 
 export function towerLabel(t: number[]) {
   if (!t.length) return "empty";
   const top = t[t.length - 1];
-  const name = `${SIDE_NAME[top > 0 ? 0 : 1]} ${PIECES[Math.abs(top)].name}`;
-  if (t.length === 1) return name;
-  const below = t.slice(0, -1).map((q) => `${SIDE_NAME[q > 0 ? 0 : 1]} ${PIECES[Math.abs(q)].name}`).reverse().join(", then ");
-  return `${name} on top of a tower of ${t.length} (below: ${below})`;
+  if (t.length === 1) return pieceName(top);
+  const below = t.slice(0, -1).map(pieceName).reverse().join(", then ");
+  return `${pieceName(top)}, tier ${t.length} (below: ${below})`;
 }
 
-/**
- * A tower: the lower pieces show as rims under the top disc, and a badge gives the height.
- * `viewerWhite` = the board is seen from White's side (White's forward = up).
- */
-export function Tower({ tower, viewerWhite = true, badge = true }: { tower: number[]; viewerWhite?: boolean; badge?: boolean }) {
+/** a tower: the lower pieces peek out under the top piece; a badge gives the height */
+export function Tower({ tower, labels = true }: { tower: number[]; labels?: boolean }) {
   const n = tower.length;
   if (!n) return null;
   return (
     <span className={`gq-tower gq-h${n}`}>
       {tower.map((q, i) => {
-        const off = ((n - 1) / 2 - i) * 9; // % of the cell; positive = lower on screen
-        const isTop = i === n - 1;
+        const off = ((n - 1) / 2 - i) * 10; // % of the token; positive = lower on screen
+        const top = i === n - 1;
         return (
-          <Disc key={i} piece={q} up={(q > 0) === viewerWhite} className={isTop ? "gq-top" : "gq-under"}
+          <Disc key={i} piece={q} label={top && labels} className={top ? "gq-top" : "gq-under"}
             style={{ transform: `translate(-50%, calc(-50% + ${off}%))`, zIndex: i + 1 }} />
         );
       })}
-      {badge && n > 1 && <span className={`gq-badge gq-badge${n}`} aria-hidden>{n}</span>}
+      {n > 1 && <span className={`gq-badge gq-badge${n}`} aria-hidden>{n}</span>}
     </span>
   );
 }

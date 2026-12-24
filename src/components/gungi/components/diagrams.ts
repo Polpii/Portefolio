@@ -1,5 +1,5 @@
 /** positions for the diagrams; every mark comes from the rules engine */
-import { FORT, Game, JUMPS, type ModeName, type Move } from "../engine/game";
+import { FORT, Game, INF, JUMPS, RAYS, type ModeName, type Move } from "../engine/game";
 import type { Mark } from "./Board";
 
 export const sq = (x: number, y: number) => y * 9 + x;
@@ -29,7 +29,9 @@ export function explorer(p: number, t: number, side = 0) {
     marks.push([m.to, jumpSq.has(m.to) ? "jump" : "move"]);
     reach = Math.max(reach, Math.abs((m.to % 9) - 4), Math.abs(((m.to / 9) | 0) - 4));
   }
-  const r = Math.min(4, Math.max(2, reach)); // zoom on the squares the piece can reach
+  // zoom on the squares the piece can reach; pieces that slide any distance are drawn on 7x7 (the text says "any distance")
+  const slides = RAYS[p].some(([, b]) => b === INF);
+  const r = Math.min(slides ? 3 : 4, Math.max(2, reach));
   return { board: g.board, marks: marksOf(marks), crop: { x0: 4 - r, x1: 4 + r, y0: 4 - r, y1: 4 + r } };
 }
 

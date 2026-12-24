@@ -21,3 +21,6 @@ export const IconGear = () => (<svg {...base}><circle cx="12" cy="12" r="3" /><p
 export const IconLeft = () => (<svg {...base}><path d="m15 18-6-6 6-6" /></svg>);
 export const IconRight = () => (<svg {...base}><path d="m9 18 6-6-6-6" /></svg>);
 export const IconUser = () => (<svg {...base}><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20c.9-3.8 3.9-6 7.5-6s6.6 2.2 7.5 6" /></svg>);
+export const IconHelp = () => (<svg {...base}><circle cx="12" cy="12" r="9" /><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.9-2.6 2.3-2.6 4" /><circle cx="12" cy="17.4" r="0.6" fill="currentColor" /></svg>);
+export const IconCrown = () => (<svg {...base}><path d="M4 17.5 3 7.5l5 4 4-6.5 4 6.5 5-4-1 10z" /><path d="M5 20.5h14" /></svg>);
+export const IconPlus = () => (<svg {...base}><path d="M12 5v14M5 12h14" /></svg>);

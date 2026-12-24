@@ -114,7 +114,7 @@ export const ICONS: Record<number, ReactElement> = {
 
 /** short labels shown on the pieces when there is room */
 export const ABBR: Record<number, string> = {
-  1: "MAR", 2: "GEN", 3: "LT", 4: "MAJ", 5: "SAM", 6: "LAN", 7: "KNI", 8: "NIN", 9: "FOR", 10: "SOL", 11: "CAN", 12: "ARC", 13: "MUS", 14: "TAC",
+  1: "MAR", 2: "GEN", 3: "LIEUT", 4: "MAJ", 5: "SAM", 6: "LAN", 7: "KNI", 8: "NIN", 9: "FOR", 10: "SOL", 11: "CAN", 12: "ARC", 13: "MUS", 14: "TAC",
 };
 
 export function PieceIcon({ type, className }: { type: number; className?: string }) {

@@ -8,6 +8,8 @@ export interface MoveAnswer { move: string; info: Record<string, number | string
 export class BotClient {
   private worker: Worker | null = null;
   private id = 0;
+  /** download progress of Meruem's network (bytes; total 0 = unknown), whichever request started it */
+  onLoad: ((loaded: number, total: number) => void) | null = null;
   private pending = new Map<number, { resolve: (a: MoveAnswer) => void; reject: (e: Error) => void; onProgress?: (done: number, total: number) => void; onLoading?: (what: string) => void }>();
 
   private ensure() {
@@ -15,6 +17,7 @@ export class BotClient {
     const w = new Worker(new URL("./bot.worker.ts", import.meta.url), { type: "module" });
     w.onmessage = (e: MessageEvent<BotResponse>) => {
       const r = e.data, p = this.pending.get(r.id);
+      if (r.type === "loading" && r.loaded !== undefined) this.onLoad?.(r.loaded, r.total ?? 0);
       if (!p) return;
       if (r.type === "progress") p.onProgress?.(r.done, r.total);
       else if (r.type === "loading") p.onLoading?.(r.what);

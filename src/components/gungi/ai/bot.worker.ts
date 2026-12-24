@@ -2,7 +2,8 @@
 /**
  * Bot worker: runs Meruem (ONNX network + Gumbel MCTS) and the classic bot off the main thread.
  * Messages in : { type: "move", id, mode, history, bot: "meruem" | "classic", level?, sims?, model? }
- * Messages out: { type: "progress", id, done, total } and { type: "move", id, move, info } or { type: "error", id, error }
+ * Messages out: { type: "progress", id, done, total }, { type: "loading", id, what, loaded, total } (download of the network;
+ * id 0 = the shared download), and { type: "move", id, move, info } or { type: "error", id, error }
  * The position is rebuilt from the mode and the full move list, so repetition counts are exact.
  */
 import { Game, moveStr, parseMove, type ModeName } from "../engine/game";
@@ -14,7 +15,7 @@ export type BotRequest = { type: "warm"; id: number; model: ModelSpec } | { type
 export type BotResponse =
   | { type: "progress"; id: number; done: number; total: number }
   | { type: "move"; id: number; move: string; info: Record<string, number | string> }
-  | { type: "loading"; id: number; what: string }
+  | { type: "loading"; id: number; what: string; loaded?: number; total?: number }
   | { type: "error"; id: number; error: string };
 
 type Ort = typeof import("onnxruntime-web/wasm");
@@ -22,19 +23,67 @@ let ort: Ort | null = null;
 let session: import("onnxruntime-web/wasm").InferenceSession | null = null;
 let sessionUrl = "";
 
+let loading: Promise<import("onnxruntime-web/wasm").InferenceSession> | null = null;
+
+/** download a file and report the bytes received (the total is 0 when the server does not say it, or sends it compressed) */
+async function fetchBytes(url: string, onBytes: (loaded: number, total: number) => void): Promise<Uint8Array> {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`could not download ${url.split("/").pop()} (${r.status})`);
+  const len = Number(r.headers.get("content-length") || 0);
+  const total = r.headers.get("content-encoding") ? 0 : len;
+  if (!r.body) { const b = new Uint8Array(await r.arrayBuffer()); onBytes(b.length, total); return b; }
+  const reader = r.body.getReader();
+  const parts: Uint8Array[] = [];
+  let loaded = 0;
+  onBytes(0, total);
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); loaded += value.length;
+    onBytes(loaded, total);
+  }
+  const out = new Uint8Array(loaded);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
 async function getSession(spec: ModelSpec, id: number) {
   if (session && sessionUrl === spec.url) return session;
-  post({ type: "loading", id, what: "model" });
-  if (!ort) {
-    ort = await import("onnxruntime-web/wasm");
-    // the JavaScript glue is bundled with onnxruntime-web; only the .wasm binary is fetched from our static files
-    const base = spec.wasmBase.endsWith("/") ? spec.wasmBase : spec.wasmBase + "/";
-    ort.env.wasm.wasmPaths = { wasm: new URL(base + "ort-wasm-simd-threaded.wasm", self.location.origin).href };
-    ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+  post({ type: "loading", id, what: "model", loaded: 0, total: 0 });
+  if (!loading) {
+    loading = (async () => {
+      const base = spec.wasmBase.endsWith("/") ? spec.wasmBase : spec.wasmBase + "/";
+      const wasmUrl = new URL(base + "ort-wasm-simd-threaded.wasm", self.location.origin).href;
+      const modelUrl = new URL(spec.url, self.location.origin).href;
+      // both files are downloaded here, so the page can show a real progress bar
+      const got = [0, 0], tot = [0, 0];
+      let last = 0;
+      const report = (i: number) => (l: number, t: number) => {
+        got[i] = l; tot[i] = t;
+        const now = performance.now();
+        if (now - last < 120 && l !== t) return;
+        last = now;
+        const total = tot[0] && tot[1] ? tot[0] + tot[1] : 0;
+        post({ type: "loading", id: 0, what: "model", loaded: got[0] + got[1], total });
+      };
+      const [wasm, model] = await Promise.all([
+        ort ? Promise.resolve(null) : fetchBytes(wasmUrl, report(0)),
+        fetchBytes(modelUrl, report(1)),
+      ]);
+      if (!ort) {
+        ort = await import("onnxruntime-web/wasm");
+        // the JavaScript glue is bundled with onnxruntime-web; the .wasm binary comes from our static files
+        ort.env.wasm.wasmPaths = { wasm: wasmUrl };
+        if (wasm) ort.env.wasm.wasmBinary = wasm;
+        ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
+      }
+      const s = await ort.InferenceSession.create(model, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
+      session = s; sessionUrl = spec.url;
+      return s;
+    })().finally(() => { loading = null; });
   }
-  session = await ort.InferenceSession.create(new URL(spec.url, self.location.origin).href, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
-  sessionUrl = spec.url;
-  return session;
+  return loading;
 }
 
 function post(msg: BotResponse) {

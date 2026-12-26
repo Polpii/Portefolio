@@ -500,7 +500,7 @@ export const portfolioProjects: PortfolioProject[] = [
     year: "2026",
     status: "Personal project (2026). Everything runs in your browser: no server, no account",
     summary:
-      "Gungi is the strategy game Meruem plays in Hunter × Hunter. I wrote its rules engine, a game you can play here against a friend, a classic bot or an AlphaZero-style network that learns by playing itself, and a visual guide to the rules.",
+      "Gungi is the strategy game Meruem plays in Hunter × Hunter. I wrote its rules engine, a game you can play here against a friend, a classic bot or Meruem, a network that learned from the classic bot and then by playing itself, and a visual guide to the rules.",
     tagline:
       "A board game from a manga, turned into a real game with an engine checked on more than a million positions.",
     preview: {
@@ -513,7 +513,7 @@ export const portfolioProjects: PortfolioProject[] = [
       src: "/gungi/thumb-v3.jpg",
       alt: "The word Gungi next to a paper-coloured Gungi board in its Beginner starting position, with pieces shown as simple symbols",
       caption:
-        "Play on this page: pick an opponent and your side, or open the Learn tab first. Meruem's network loads only when you play it (about 10 MB).",
+        "Play on this page: pick an opponent and your side, or open the Learn tab first. Meruem's network loads only when you play it (about 12 MB).",
     },
     heroWidget: "gungi",
     heroWide: true,
@@ -522,8 +522,8 @@ export const portfolioProjects: PortfolioProject[] = [
     highlights: [
       "Gungi is like chess, but pieces stack into towers and you can drop reserve pieces onto the board. I wrote the rules engine following the official rulebook.",
       "The browser engine gives exactly the same legal moves and results as my Python engine on 1,261,641 positions: zero differences.",
-      "Three opponents: a friend on the same screen, a classic alpha-beta bot with three levels, and Meruem, a small network that learns Gungi by playing against itself.",
-      "Meruem is still young: it is an early checkpoint of a training run that is still going, and it loses to the classic bot's Easy level today.",
+      "Three opponents: a friend on the same screen, a classic alpha-beta bot with three levels, and Meruem, a network that first imitated the classic bot and then improved by playing against itself.",
+      "Meruem now beats the classic bot's Easy level (18 wins in 20 games) but still loses to Medium (14 losses in 20). Training is still going, and stronger versions will replace it.",
     ],
     sections: [
       {
@@ -535,12 +535,13 @@ export const portfolioProjects: PortfolioProject[] = [
         ],
       },
       {
-        title: "Meruem: learning Gungi by playing itself",
+        title: "Meruem: from imitating a bot to playing itself",
         layout: "stacked",
         description: [
-          "Meruem here is a game-playing network, not the Meruem language model from my other project. It follows the AlphaZero recipe: a small transformer (5.4 million parameters, 6 layers) looks at the board and proposes moves and a guess of who will win, and a tree search uses these guesses to look a few moves ahead. It learns only from games against itself; no human game is used.",
-          "Both the network and the search run inside your browser, in a background thread so the page never freezes. The network is compressed to 8-bit numbers (5.7 MB) and runs with ONNX Runtime Web; the search does 16, 32 or 64 simulations per move, about one to two seconds.",
-          "It is an early checkpoint (generation 2) of a run that started recently, trained on Beginner rules only, so it plays like a beginner. In four test games against the classic bot's Easy level, it drew one and lost three. Newer checkpoints can replace the file without changing the page.",
+          "Meruem here is a game-playing network, not the Meruem language model from my other project. It is a transformer (12 layers, 10.2 million parameters) that looks at the board and proposes moves and a guess of who will win; an AlphaZero-style tree search uses these guesses to look a few moves ahead.",
+          "Meruem first learned by imitating my own classic bot, from 8,720 games of the bot against itself. It then improved by playing against itself with the search, while still training on the bot's games. No human games were used. It is trained on Beginner rules only.",
+          "Both the network and the search run inside your browser, in a background thread so the page never freezes. The network is compressed to 8-bit numbers (10.6 MB) and runs with ONNX Runtime Web; the search does 16, 32 or 64 simulations per move.",
+          "The version on this page is generation 41 of its training run. The first version on this page (generation 2, a smaller network that learned only by playing itself) lost all 20 test games against the classic bot's Easy level; generation 41 wins 18 of them. It still loses most games against Medium. When a newer version measures better, it replaces this one.",
         ],
       },
       {
@@ -556,9 +557,11 @@ export const portfolioProjects: PortfolioProject[] = [
             ["Easy vs random moves", "6", "0", "0"],
             ["Medium vs Easy", "8", "0", "0"],
             ["Hard vs Medium", "4", "1", "0"],
-            ["Meruem (32 simulations) vs Easy", "0", "1", "3"],
+            ["Meruem, generation 41 (32 simulations) vs Easy", "18", "1", "1"],
+            ["Meruem, generation 41 (32 simulations) vs Medium", "5", "1", "14"],
+            ["Meruem, generation 2 (32 simulations) vs Easy", "0", "0", "20"],
           ],
-          caption: "Short checks with few games each: they show the order of the levels, not precise strengths.",
+          caption: "Short checks: 5 to 8 games for the classic bot's levels, 20 games for each Meruem row. They show the order of the levels, not precise strengths.",
         },
       },
       {

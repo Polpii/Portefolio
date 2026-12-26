@@ -2,20 +2,19 @@
  "name": "Meruem",
  "kind": "meruem-zero-gungi",
  "default": "int8",
- "label": "gungi4 generation 2 (early training)",
+ "label": "gungi6 generation 41",
  "modes": [
   "beginner"
  ],
  "cfg": {
   "d": 256,
-  "layers": 6,
+  "layers": 12,
   "heads": 8,
   "extra_per_sq": 28
  },
- "params": 5429024,
+ "params": 10167584,
  "files": {
-  "int8": "meruem.int8.onnx",
-  "fp32": "meruem.onnx"
+  "int8": "meruem_g6c41.int8.onnx"
  },
  "inputs": {
   "sq": [
@@ -39,6 +38,6 @@
   ]
  },
  "source": {
-  "positions": 469556
+  "positions": 2876803
  }
 }

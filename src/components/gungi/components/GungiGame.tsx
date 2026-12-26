@@ -296,7 +296,7 @@ export function GungiGame({ assetBase = "/gungi", onOpenRules, quickStart = 0, o
   const meruemModes = meta?.modes ?? ["beginner"];
 
   useEffect(() => () => bot.current?.dispose(), []);
-  const modelFile = meta?.files?.[meta.default ?? "int8"] ?? meta?.files?.int8 ?? "meruem.int8.onnx";
+  const modelFile = meta?.files?.[meta.default ?? "int8"] ?? meta?.files?.int8 ?? "meruem_g6c41.int8.onnx";
   const modelSpec = useMemo(() => ({ url: `${assetBase}/models/${modelFile}`, wasmBase: `${assetBase}/ort/` }), [assetBase, modelFile]);
   const getBot = () => {
     if (!bot.current) {
@@ -703,7 +703,7 @@ export function GungiGame({ assetBase = "/gungi", onOpenRules, quickStart = 0, o
     const choose = (p: Partial<Setup>) => setSetup((s) => ({ ...s, ...p }));
     const opps: [Opp, ReactNode, string, string][] = [
       ["classic", <IconChip key="i" />, "Classic bot", "Answers fast. Easy, Medium or Hard."],
-      ["meruem", <IconBrain key="i" />, "Meruem", "A computer brain that taught itself Gungi. Still learning. About 2 s per move."],
+      ["meruem", <IconBrain key="i" />, "Meruem", "A computer brain that learned from the classic bot, then by playing itself. Still learning. About 2 s per move."],
       ["pvp", <IconFriends key="i" />, "Friend", "Two players take turns on this screen."],
     ];
     const welcome = seen === false && !showForm;
@@ -1186,7 +1186,7 @@ export function GungiGame({ assetBase = "/gungi", onOpenRules, quickStart = 0, o
           {thinking?.loading && (
             <>
               <span className={`gq-progress ${load && load.total ? "" : "gq-indet"}`}><span style={load && load.total ? { width: `${Math.min(100, (100 * load.loaded) / load.total)}%` } : undefined} /></span>
-              <small>First time only: downloading its network{load && load.loaded ? ` (${mb(load.loaded)}${load.total ? ` of ${mb(load.total)}` : ""} MB)` : " (about 20 MB)"}. Cached for next time.</small>
+              <small>First time only: downloading its network{load && load.loaded ? ` (${mb(load.loaded)}${load.total ? ` of ${mb(load.total)}` : ""} MB)` : " (about 25 MB)"}. Cached for next time.</small>
               {slowLoad && <button type="button" className="gq-textbtn gq-left" onClick={() => setSetup((s) => ({ ...s, opp: "classic" }))}>Play the Classic bot instead</button>}
             </>
           )}

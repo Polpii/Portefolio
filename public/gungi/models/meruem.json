@@ -2,7 +2,7 @@
  "name": "Meruem",
  "kind": "meruem-zero-gungi",
  "default": "int8",
- "label": "gungi6 generation 41",
+ "label": "gungi7 generation 1",
  "modes": [
   "beginner"
  ],
@@ -14,7 +14,7 @@
  },
  "params": 10167584,
  "files": {
-  "int8": "meruem_g6c41.int8.onnx"
+  "int8": "meruem_g7c1.int8.onnx"
  },
  "inputs": {
   "sq": [
@@ -38,6 +38,6 @@
   ]
  },
  "source": {
-  "positions": 2876803
+  "positions": 554559
  }
 }

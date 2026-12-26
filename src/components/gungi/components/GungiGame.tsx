@@ -296,7 +296,7 @@ export function GungiGame({ assetBase = "/gungi", onOpenRules, quickStart = 0, o
   const meruemModes = meta?.modes ?? ["beginner"];
 
   useEffect(() => () => bot.current?.dispose(), []);
-  const modelFile = meta?.files?.[meta.default ?? "int8"] ?? meta?.files?.int8 ?? "meruem_g6c41.int8.onnx";
+  const modelFile = meta?.files?.[meta.default ?? "int8"] ?? meta?.files?.int8 ?? "meruem_g7c1.int8.onnx";
   const modelSpec = useMemo(() => ({ url: `${assetBase}/models/${modelFile}`, wasmBase: `${assetBase}/ort/` }), [assetBase, modelFile]);
   const getBot = () => {
     if (!bot.current) {
@@ -772,7 +772,7 @@ export function GungiGame({ assetBase = "/gungi", onOpenRules, quickStart = 0, o
               <div className="gq-field">
                 <label>Thinking</label>
                 <Seg label="Thinking" value={setup.sims} onChange={(v) => choose({ sims: v })} options={[{ v: 16, label: "Quick" }, { v: 32, label: "Normal" }, { v: 64, label: "Deep" }]} />
-                <small className="gq-hint">Quick plays faster, Deep plays better. The first game downloads Meruem once (about 20 MB).</small>
+                <small className="gq-hint">Quick plays faster, Deep plays better. The first game downloads Meruem once (about 25 MB).</small>
               </div>
             )}
             <button type="button" className="gq-primary gq-big gq-stickyplay" onClick={() => start()}><IconPlay /> Play</button>

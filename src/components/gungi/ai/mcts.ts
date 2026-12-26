@@ -1,5 +1,5 @@
 /**
- * Meruem's search in the browser: a single-game port of search_gumbel() in our code/zero/mcts.py
+ * Meruem's search in the browser: a single-game port of search_gumbel() in our Python search code
  * (Gumbel AlphaZero root, Danihelka et al. 2022: m root candidates by Gumbel-top-k, sequential halving
  * over the simulation budget; PUCT below the root; the value is win minus loss probability for the side to move).
  * The network is any function from a position to (policy logits over every move index, value).

@@ -248,6 +248,7 @@ export const portfolioProjects: PortfolioProject[] = [
     links: [
       { label: "Read on arXiv", href: "https://arxiv.org/abs/2612.37014" },
       { label: "Open paper PDF", href: "https://arxiv.org/pdf/2612.37014" },
+      { label: "Pre-registration on OSF", href: "https://osf.io/7e8gw/" },
       { label: "Data and code on OSF", href: "https://osf.io/6bnz5/" },
     ],
     highlights: [
@@ -517,7 +518,7 @@ export const portfolioProjects: PortfolioProject[] = [
     heroWidget: "gungi",
     heroWide: true,
     tags: ["Game AI", "AlphaZero", "Monte Carlo Tree Search", "TypeScript", "ONNX"],
-    links: [],
+    links: [{ label: "View code on GitHub", href: "https://github.com/Polpii/gungi" }],
     highlights: [
       "Gungi is like chess, but pieces stack into towers and you can drop reserve pieces onto the board. I wrote the rules engine following the official rulebook.",
       "The browser engine gives exactly the same legal moves and results as my Python engine on 1,261,641 positions: zero differences.",
@@ -585,6 +586,7 @@ export const portfolioProjects: PortfolioProject[] = [
         description: [
           "Gungi and its pieces come from Hunter × Hunter; this is a fan project, and it uses no artwork or logo from the series. Pieces are shown as simple symbols with their names, so you do not need to read Japanese; the original kanji can be switched on in the settings.",
           "No code from other Gungi projects is included. The only openly licensed Gungi bot I found plays by rules that differ from the official ones in several places, so I did not use it.",
+          "The code of this page (rules engine, interface, both bots and the trained network) is open source under the MIT licence on GitHub. The Python engine and the training code are not published yet.",
         ],
       },
     ],

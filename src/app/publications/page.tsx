@@ -200,6 +200,14 @@ export default function Publications() {
               >
                 Data and code
               </a>
+              <a
+                href="https://osf.io/7e8gw/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+              >
+                Pre-registration
+              </a>
             </div>
           </article>
 

@@ -309,7 +309,7 @@ export default function Publications() {
             <div className="flex items-center gap-3 text-xs mb-3">
               <time className="text-gray-400">2026</time>
               <span className="text-gray-500 font-medium">
-                Independent research &middot; Preprint
+                arXiv preprint (2608.06949)
               </span>
             </div>
             <h3 className="text-lg font-semibold leading-7 text-gray-900">
@@ -327,11 +327,12 @@ export default function Publications() {
             </p>
             <div className="mt-3 flex flex-wrap gap-4">
               <a
-                href="/api/doc/PolicyTown/PolicyTown_ArxivReady.pdf"
+                href="https://arxiv.org/abs/2608.06949"
                 target="_blank"
+                rel="noopener noreferrer"
                 className="inline-block text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
               >
-                View manuscript
+                View on arXiv
               </a>
               <a
                 href="/projects/policy-town"
@@ -346,6 +347,44 @@ export default function Publications() {
                 className="inline-block text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
               >
                 View code
+              </a>
+            </div>
+          </article>
+
+          {/* Speech Therapy — arXiv preprint */}
+          <article className="border-b border-gray-100 pb-10">
+            <div className="flex items-center gap-3 text-xs mb-3">
+              <time className="text-gray-400">2026</time>
+              <span className="text-gray-500 font-medium">
+                arXiv preprint (2609.08486)
+              </span>
+            </div>
+            <h3 className="text-lg font-semibold leading-7 text-gray-900">
+              Enhancing Communication in Speech Therapy: Exploring the
+              Cognitive Synergy Between Gesture and Speech
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-gray-600">
+              <strong>Paul-Peter Arslan</strong>, Xiao Xiao.
+            </p>
+            <p className="mt-1 text-sm text-gray-500">
+              The Rhythm Karaoke interface adapted for speech therapy: finger
+              taps control synthesized vocal phrases. Interviews with four therapists and pilot
+              sessions with eight children with speech impairments.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-4">
+              <a
+                href="https://arxiv.org/abs/2609.08486"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+              >
+                View on arXiv
+              </a>
+              <a
+                href="/projects/rhythm-karaoke"
+                className="inline-block text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+              >
+                View project page
               </a>
             </div>
           </article>

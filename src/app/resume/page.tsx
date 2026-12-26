@@ -26,11 +26,11 @@ export default function Resume() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-12">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Paul-Peter Arslan</h1>
-            <p className="mt-2 text-lg text-gray-600">HCI Researcher · Human-AI Interaction · Simulation of AI Agents</p>
+            <p className="mt-2 text-lg text-gray-600">AI Research Scientist · LLM Post-Training, Evaluation &amp; Agents</p>
           </div>
           <div className="mt-4 sm:mt-0">
             <a
-              href="/api/doc/resume_2026.pdf"
+              href="/api/doc/resume_2026_AI.pdf"
               target="_blank"
               className="inline-flex items-center rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
@@ -54,23 +54,39 @@ export default function Resume() {
             <span className="text-sm text-indigo-600 font-medium mt-1 sm:mt-0">May 2026 – Present</span>
           </div>
           <p className="mt-3 text-gray-700 text-sm leading-relaxed">
-            Simulations and pre-registered experiments on how LLM agents and learning agents behave when they work together.
+            Independent research agenda: post-training and self-improving LLMs, verifiers, and multi-agent LLM systems.
           </p>
           <ul className="mt-3 list-disc list-inside text-gray-700 space-y-2 text-sm leading-relaxed">
             <li>
-              <Link href="/projects/persistent-partners" className={linkClass}><strong>Persistent Partners</strong></Link> (first author):
-              keeping learning pricing agents matched with the same partner raises prices, even when they cannot punish each other. arXiv preprint, under review.
+              <Link href="/projects/dtr" className={linkClass}><strong>Diagnose-Then-Repair (DTR)</strong></Link> (sole author, pre-registered on OSF):
+              when a model is rewarded for agreeing with itself, it locks in its own consistent mistakes. DTR spends one label to identify the right procedure instead of supervising answers. On 14 cases where the majority answer was wrong, majority vote fixed none; DTR fixed all 14. arXiv preprint (2612.37014).
             </li>
             <li>
               <Link href="/projects/faultline" className={linkClass}><strong>FaultLine</strong></Link> (first author):
-              in a six-agent LLM pipeline, the LLM auditor repeats the conclusions it is given instead of checking them. Pre-registered; arXiv preprint, under review.
+              in a six-agent LLM pipeline, the LLM auditor repeats the conclusions it is given instead of checking them. Pre-registered; arXiv preprint (2609.07680), under review.
+            </li>
+            <li>
+              <Link href="/projects/meruem" className={linkClass}><strong>Meruem</strong></Link>:
+              a language model written and trained from scratch in PyTorch (tokenizer, architecture, multi-GPU training). Meruem-220M, trained on 4.2 billion tokens, beats GPT-2 small on HellaSwag. Open code and model.
+            </li>
+            <li>
+              <strong>Self-training loops:</strong> generate, filter (verifier or majority vote), fine-tune with LoRA and test on sealed held-out sets over several generations, to measure how much verification a loop needs, and when. In preparation.
+            </li>
+            <li>
+              <Link href="/projects/behavioral-fidelity" className={linkClass}><strong>Behavioral Fidelity</strong></Link> (prototype, open code):
+              an AI test user compared with eye-tracking data from 84 people searching for a button. With human-like vision and memory it needs 6.5 looks to find it, like people; the usual AI agent needs 1.
+            </li>
+            <li>
+              <Link href="/projects/persistent-partners" className={linkClass}><strong>Persistent Partners</strong></Link> (first author, with MIT):
+              keeping learning pricing agents matched with the same partner raises prices, even when they cannot punish each other. arXiv preprint (2609.35402), under review.
             </li>
             <li>
               <Link href="/projects/policy-town" className={linkClass}><strong>PolicyTown</strong></Link> (first author):
-              a simulator of a nine-agent LLM triage pipeline, with a live dashboard; how much the auditor can review, not how many agents there are, decides whether bias is caught. Preprint.
+              a simulator of a nine-agent LLM triage pipeline, with a live dashboard; how much the auditor can review, not how many agents there are, decides whether bias is caught. arXiv preprint (2608.06949).
             </li>
             <li>
-              <strong>Self-improvement loops:</strong> two pre-registered studies of when LLMs trained on their own answers lock in their mistakes, and how little ground truth it takes to get them out. In preparation.
+              <Link href="/projects/adie" className={linkClass}><strong>ADIE</strong></Link> (sole author, open code):
+              AI agents propose how to contain attacks and cascading failures, and rules written in code check every plan before it runs. Working paper, in revision.
             </li>
           </ul>
         </section>
@@ -282,8 +298,8 @@ export default function Resume() {
               skills={["Designing and running user studies", "Comparing interface versions", "Interviews & focus groups", "Quantitative & qualitative analysis", "Pre-registered experiments (OSF)", "Statistics (Python, R, MATLAB)"]}
             />
             <SkillGroup
-              title="Simulation & AI"
-              skills={["Multi-agent LLM simulators", "LLM evaluation & auditing", "Multi-agent reinforcement learning", "Fine-tuning (LoRA, GRPO)", "Retrieval-Augmented Generation (RAG)", "PyTorch", "Transformer, GRU, LSTM", "Signal processing & real-time inference"]}
+              title="LLM Training & Evaluation"
+              skills={["LoRA fine-tuning", "RLVR, GRPO", "Self-training loops", "Reward & verifier design", "Synthetic data with exact answers", "Pre-training from scratch", "Held-out & sealed test sets", "LLM-as-judge failure analysis", "Multi-agent LLM systems", "Multimodal RAG", "PyTorch, Hugging Face (transformers, PEFT)", "Multi-GPU training"]}
             />
             <SkillGroup
               title="Prototyping & Software"

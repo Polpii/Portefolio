@@ -72,7 +72,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "ADIE: Can AI Agents Be Trusted to Contain Attacks and Cascading Failures?",
     eyebrow: "AI Safety & Cybersecurity",
     year: "2026",
-    status: "Preprint submitted to arXiv (December 2026), not peer-reviewed. Sole author. Open-source code under the MIT license",
+    status: "Working paper (December 2026), in revision, not peer-reviewed. Sole author. Open-source code under the MIT license",
     summary:
       "ADIE simulates attacks and failures spreading through a company network, a cloud platform or a supply chain. AI agents propose how to contain them, but they never have the last word: rules written in code check every plan, risky plans wait for a person, and an automatic audit tries to find attacks and harmful plans that get through. It also measures whether the agents actually do better than classical search.",
     tagline:
@@ -93,7 +93,7 @@ export const portfolioProjects: PortfolioProject[] = [
     heroWide: true,
     tags: ["AI Safety", "Cybersecurity", "AI Agents", "Human Oversight"],
     links: [
-      { label: "Read the preprint (PDF)", href: "/api/doc/AgenticDecision/ADIE_preprint.pdf" },
+      { label: "Read the working paper (PDF)", href: "/api/doc/AgenticDecision/ADIE_preprint.pdf" },
       { label: "View code on GitHub", href: "https://github.com/Polpii/agentic-decision-engine" },
       {
         label: "Technical report",
@@ -216,7 +216,7 @@ export const portfolioProjects: PortfolioProject[] = [
         layout: "stacked",
         description: [
           "For safety, the most useful result may be the negative one. Agents with a language model are often proposed for security and operations decisions, but here a well-designed classical search did as well, for less. Before giving an agent that responsibility, compare it with a good search, and check that what it is supposed to know actually changes decisions.",
-          "This is not a claim of a brand-new idea: other 2026 papers reached similar conclusions, and the preprint cites them as concurrent work. What this project adds is an open testbed with guardrails and an audit, a strict protocol, and the negative results to go with it. The main study used the rule-based stand-in, so whether a real language model changes the picture is still open; the repository has an experiment ready to test it.",
+          "This is not a claim of a brand-new idea: other 2026 papers reached similar conclusions, and the paper cites them as concurrent work. What this project adds is an open testbed with guardrails and an audit, a strict protocol, and the negative results to go with it. The main study used the rule-based stand-in, so whether a real language model changes the picture is still open; the repository has an experiment ready to test it.",
         ],
       },
     ],
@@ -1161,7 +1161,7 @@ export const portfolioProjects: PortfolioProject[] = [
     title: "PolicyTown: Does Splitting a Triage Decision Across Agents Hide Bias or Help Catch It?",
     eyebrow: "Multi-Agent AI Safety",
     year: "2026",
-    status: "Independent research; simulator, experiment runners, and full results open-sourced on GitHub",
+    status: "arXiv preprint (2608.06949), not peer-reviewed. Sole author. Simulator, experiment runners, and full results open-sourced on GitHub",
     summary:
       "A multi-agent simulation study testing whether distributing a life-or-death triage decision across a role-differentiated LLM pipeline changes how often bias occurs, and whether an independent audit step actually catches it under capacity pressure.",
     tagline:
@@ -1181,8 +1181,12 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: ["Multi-Agent Systems", "AI Safety", "LLM Evaluation", "Simulation"],
     links: [
       {
+        label: "Read on arXiv",
+        href: "https://arxiv.org/abs/2608.06949",
+      },
+      {
         label: "Open paper PDF",
-        href: "/api/doc/PolicyTown/PolicyTown_ArxivReady.pdf",
+        href: "https://arxiv.org/pdf/2608.06949",
       },
       {
         label: "View GitHub repo",
@@ -1754,6 +1758,10 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         label: "Open paper PDF",
         href: "/api/doc/RhythmKaraoke/CHI_2025.pdf",
+      },
+      {
+        label: "Speech therapy follow-up on arXiv",
+        href: "https://arxiv.org/abs/2609.08486",
       },
     ],
     highlights: [

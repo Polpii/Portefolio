@@ -523,7 +523,7 @@ export const portfolioProjects: PortfolioProject[] = [
       "Gungi is like chess, but pieces stack into towers and you can drop reserve pieces onto the board. I wrote the rules engine following the official rulebook.",
       "The browser engine gives exactly the same legal moves and results as my Python engine on 1,261,641 positions: zero differences.",
       "Three opponents: a friend on the same screen, a classic alpha-beta bot with three levels, and Meruem, a network that first imitated the classic bot and then improved by playing against itself.",
-      "Meruem now beats the classic bot's Easy level (40 wins, 2 draws, no losses in 42 games) and is about level with Medium (45 wins, 8 draws, 45 losses in 98 games). Training is still going, and stronger versions will replace it.",
+      "Meruem now beats the classic bot's Easy level (38 wins, 3 draws, 1 loss in 42 games) and is ahead of Medium (201 wins, 51 draws, 148 losses in 400 games). Training is still going, and stronger versions will replace it.",
     ],
     sections: [
       {
@@ -541,7 +541,7 @@ export const portfolioProjects: PortfolioProject[] = [
           "Meruem here is a game-playing network, not the Meruem language model from my other project. It is a transformer (12 layers, 10.2 million parameters) that looks at the board and proposes moves and a guess of who will win; an AlphaZero-style tree search uses these guesses to look a few moves ahead.",
           "Meruem first learned by imitating my own classic bot, from 8,720 games of the bot against itself. It then improved by playing against itself with the search. For most of that training the bot's games stayed in the mix; the latest stage used only its own games, the newest played with a deeper search. No human games were used. It is trained on Beginner rules only.",
           "Both the network and the search run inside your browser, in a background thread so the page never freezes. The network is compressed to 8-bit numbers (10.6 MB) and runs with ONNX Runtime Web; the search does 16, 32 or 64 simulations per move.",
-          "The first version on this page (a smaller network that learned only by playing itself) lost all 20 test games against the classic bot's Easy level. The current version has not lost a test game against Easy and is about level with Medium; it has not been tested against Hard. In 400 games against the previous version, it won 256, drew 61 and lost 83. When a newer version measures better, it replaces this one.",
+          "The first version on this page (a smaller network that learned only by playing itself) lost all 20 test games against the classic bot's Easy level. The current version lost 1 of 42 test games against Easy and is ahead of Medium, though not by much: it won 201, drew 51 and lost 148 of 400 games. It has not been tested against Hard. In 400 games against the previous version, it won 247, drew 53 and lost 100. When a newer version measures better, it replaces this one.",
         ],
       },
       {
@@ -557,13 +557,14 @@ export const portfolioProjects: PortfolioProject[] = [
             ["Easy vs random moves", "6", "0", "0"],
             ["Medium vs Easy", "8", "0", "0"],
             ["Hard vs Medium", "4", "1", "0"],
-            ["Meruem, current version vs Medium (98 games)", "45", "8", "45"],
-            ["Meruem, current version vs Easy (42 games)", "40", "2", "0"],
-            ["Meruem, previous version vs Medium (98 games)", "44", "9", "45"],
-            ["Meruem, previous version vs Easy (42 games)", "34", "3", "5"],
+            ["Meruem, current version vs Medium (400 games)", "201", "51", "148"],
+            ["Meruem, current version vs Medium (98 games)", "63", "9", "26"],
+            ["Meruem, current version vs Easy (42 games)", "38", "3", "1"],
+            ["Meruem, previous version vs Medium (98 games)", "45", "8", "45"],
+            ["Meruem, previous version vs Easy (42 games)", "40", "2", "0"],
             ["Meruem, first version vs Easy (20 games)", "0", "0", "20"],
           ],
-          caption: "The classic bot's levels were checked on 5 to 8 games each, so those rows show the order of the levels, not precise strengths. Meruem plays with 32 simulations per move; the number of games is in each row.",
+          caption: "The classic bot's levels were checked on 5 to 8 games each, so those rows show the order of the levels, not precise strengths. Meruem plays with 32 simulations per move; the number of games is in each row. The 400-game test against Medium is the more reliable one; the 98-game result was on the lucky side.",
         },
       },
       {

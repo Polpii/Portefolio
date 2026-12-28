@@ -296,7 +296,7 @@ export function GungiGame({ assetBase = "/gungi", onOpenRules, quickStart = 0, o
   const meruemModes = meta?.modes ?? ["beginner"];
 
   useEffect(() => () => bot.current?.dispose(), []);
-  const modelFile = meta?.files?.[meta.default ?? "int8"] ?? meta?.files?.int8 ?? "meruem_g7c9.int8.onnx";
+  const modelFile = meta?.files?.[meta.default ?? "int8"] ?? meta?.files?.int8 ?? "meruem_g7c42.int8.onnx";
   const modelSpec = useMemo(() => ({ url: `${assetBase}/models/${modelFile}`, wasmBase: `${assetBase}/ort/` }), [assetBase, modelFile]);
   const getBot = () => {
     if (!bot.current) {

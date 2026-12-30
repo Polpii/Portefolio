@@ -74,7 +74,7 @@ export default function Resume() {
             </li>
             <li>
               <Link href="/projects/behavioral-fidelity" className={linkClass}><strong>Behavioral Fidelity</strong></Link> (prototype, open code):
-              an AI test user compared with eye-tracking data from 84 people searching for a button. With human-like vision and memory it needs 6.5 looks to find it, like people; the usual AI agent needs 1.
+              an AI test user compared with eye-tracking data from 84 people searching for a button. With human-like vision and memory it needs 6 looks to find it, close to people (6.5); the usual AI agent needs 1.
             </li>
             <li>
               <Link href="/projects/persistent-partners" className={linkClass}><strong>Persistent Partners</strong></Link> (first author, with MIT):

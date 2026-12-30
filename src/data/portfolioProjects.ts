@@ -628,9 +628,9 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     highlights: [
       "Same AI model at every step (claude-haiku-5-5). Only its vision changes: perfect vision, a human eye, memory, realistic side vision, then a personality copied from one real participant.",
-      "On 96 screens it had never seen, the final AI needs 6.5 looks to find a button, like people (6.5). The AI as it is used today needs 1.",
-      "When the button is missing, it gives up after about 25 looks, like people (25). The AI as it is used today gives up after 1.",
-      "Not tuned for it: it searches about 4 times longer when the button is missing (people 3.6 times), and it finds a button faster from a picture than from a word, as people do.",
+      "On 96 screens it had never seen, the final AI needs 6 looks to find a button, close to people (6.5). The AI as it is used today needs 1.",
+      "When the button is missing, it gives up after about 27 looks, close to people (25). The AI as it is used today gives up after 1.",
+      "Not tuned for it: it searches about 4.5 times longer when the button is missing (people 3.6 times), and it finds a button faster from a picture than from a word, as people do.",
     ],
     sections: [
       {
@@ -703,7 +703,7 @@ export const portfolioProjects: PortfolioProject[] = [
         title: "How the AI gets a personality",
         layout: "stacked",
         description: [
-          "For each of the 84 participants, I measured three habits, using only their searches on screens that are not in the test set: patience (how many looks before saying \"not here\"), speed (more or fewer looks than other people on the same screen) and care (how often they pick the wrong element). Correction: a bug let 354 searches on test screens (out of 9,538) into these habits, which changed the patience of 35 of the 84 participants. It is fixed in the code; the results on this page were computed before the fix, and the final AI has not been rerun yet.",
+          "For each of the 84 participants, I measured three habits, using only their searches on screens that are not in the test set: patience (how many looks before saying \"not here\"), speed (more or fewer looks than other people on the same screen) and care (how often they pick the wrong element). Correction (December 2026), thanks to Yajie Yin, who found the bug: 354 searches on test screens (out of 9,538) had slipped into these habits, which changed the patience of 35 of the 84 participants. It is fixed, the final AI was run again wherever its instructions changed, and the numbers on this page are the new ones.",
           "Before each search, one participant is picked at random and their habits are written into the AI's instructions as plain text, for example: \"When the target is not on the screen, you usually give up after about 25 fixations. You search faster than most people.\" Then, each time the AI decides where to look, its eye lands a little off, by about 10% of the distance it moved, which is the usual error of human eye movements.",
           "Why both? In the data, only about 16% of the differences between searches come from who is searching. The other 84% come from the moment: the same person is fast once and slow the next time. The personality covers the first part, the imprecise eye helps with the second.",
         ],
@@ -727,18 +727,18 @@ export const portfolioProjects: PortfolioProject[] = [
           headers: ["", "People", "1. Perfect vision", "2. Human eye", "3. + Memory", "4. + Side vision", "5. Final AI"],
           highlightColumn: 6,
           rows: [
-            ["Looks to find the button (median)", "6.5", "1", "3", "3", "6", "6.5"],
-            ["Looks before giving up when it is not there", "25", "1", "68", "24", "21", "25"],
-            ["How much longer when the button is missing", "3.6x", "1x", "22.7x", "8x", "4.1x", "4.2x"],
-            ["Picture clue vs word clue (looks)", "6 vs 9", "1 vs 1", "3 vs 3", "3 vs 3", "5 vs 6.5", "5 vs 7"],
-            ["Variety from one search to the next", "0.39", "0", "0.25", "0.29", "0.37", "0.36"],
-            ["Finds the button", "79%", "96%", "90%", "96%", "87%", "85%"],
-            ["Clicks something when the button is missing", "45%", "0%", "0%", "0%", "1%", "3%"],
+            ["Looks to find the button (median)", "6.5", "1", "3", "3", "6", "6"],
+            ["Looks before giving up when it is not there", "25", "1", "68", "24", "21", "27"],
+            ["How much longer when the button is missing", "3.6x", "1x", "22.7x", "8x", "4.1x", "4.5x"],
+            ["Picture clue vs word clue (looks)", "6 vs 9", "1 vs 1", "3 vs 3", "3 vs 3", "5 vs 6.5", "5.5 vs 7"],
+            ["Variety from one search to the next", "0.39", "0", "0.25", "0.29", "0.37", "0.35"],
+            ["Finds the button", "79%", "96%", "90%", "96%", "87%", "88%"],
+            ["Clicks something when the button is missing", "45%", "0%", "0%", "0%", "1%", "1%"],
           ],
         },
         after: [
           "Set on purpose: the number of looks (the blur and shuffling were tuned on other screens to get close to people) and the patience (the final AI is told one real person's patience). Matching people on these is expected.",
-          "Not tuned for: searching about 4 times longer when the button is missing, being faster with a picture clue than a word clue, the variety between searches, and the success rate.",
+          "Not tuned for: searching about 4.5 times longer when the button is missing, being faster with a picture clue than a word clue, the variety between searches, and the success rate.",
         ],
         media: [
           {
@@ -754,15 +754,15 @@ export const portfolioProjects: PortfolioProject[] = [
         title: "Two extra experiments",
         layout: "stacked",
         description: [
-          "Redesign test. I made two versions of each test screen: one with the button highlighted in orange, one with the same highlight on a wrong spot. The final AI needed 12% fewer looks with the right highlight (p = 0.025) and 6% more with the wrong one (not significant). The perfect-vision AI saw no difference at all. No person saw these edited screens, so these are predictions, and a first result rather than a proof.",
-          "Comparison with saliency maps. Attention tools used in advertising predict where people look, as heatmaps. I tested DeepGaze IIE, the best public model of this kind. It predicts where eyes land better than simple guesses, but it predicts how hard a search is much worse than the AI agents (correlation 0.29, against 0.38 to 0.47 for the agents; people agree with each other at 0.46).",
+          "Redesign test. I made two versions of each test screen: one with the button highlighted in orange, one with the same highlight on a wrong spot. The final AI needed 8% fewer looks with the right highlight (p = 0.19) and 5% more with the wrong one (p = 0.54), so there is no clear effect. Before the correction above, the first effect was 12% (p = 0.025): it did not hold. The perfect-vision AI saw no difference at all. No person saw these edited screens, so these would only be predictions in any case.",
+          "Comparison with saliency maps. Attention tools used in advertising predict where people look, as heatmaps. I tested DeepGaze IIE, the best public model of this kind. It predicts where eyes land better than simple guesses, but it predicts how hard a search is less well than the AI agents (correlation 0.29, against 0.34 to 0.47 for the agents; people agree with each other at 0.46).",
         ],
       },
       {
         title: "Limits",
         layout: "stacked",
         description: [
-          "When the button is missing, 45% of people end up clicking something that looks like it. The AI does this in only 3% of searches. Getting these human mistakes right is the next thing to fix.",
+          "When the button is missing, 45% of people end up clicking something that looks like it. The AI does this in only 1% of searches. Getting these human mistakes right is the next thing to fix.",
           "One AI step counts as one look and the AI has no timing, so I compare numbers of looks, not seconds. The personalities come from the same 84 people, measured on other screens, so this shows that a person's habits carry over to new screens, not to new people. And this is 96 test screens, 3 searches per step and one model: a good start, not a final answer.",
           "The whole study cost about $9 in model calls. Every AI search is recorded and the code and data are open.",
         ],
